@@ -12,28 +12,27 @@ Primitive codes are denoted with # sign. The code system is implicit.
 
 Example:
 
-verificationStatus = #confirmed
+  `verificationStatus = #confirmed`
 
 ### Coding
 
-The shorthand for coding system, code, and display text is:
-
-`[SYSTEM]#[code] "[Display Text]"`
-
+The shorthand for coding system, code, and display text is: [SYSTEM]#[code] "[Display Text]"
 
 Examples:
 
-`SCT#363346000 "Malignant neoplastic disease (disorder)"`
+  `SCT#363346000 "Malignant neoplastic disease (disorder)"`
 
-`ICD10CM#C004  "Malignant neoplasm of lower lip, inner aspect"`
+  `http://snomed.info/sct#363346000 "Malignant neoplastic disease (disorder)"`
 
-`SYSTEM` is an alias for a canonical URI that represents a code system. Aliases must be declared in the file header using the keyword [`CodeSystem`](#codesystem). You cannot use the canonical URI directly in the concept grammar.
+  `ICD10CM#C004  "Malignant neoplasm of lower lip, inner aspect"`
+
+`SYSTEM` is a URL or OID, or an alias for a canonical URI that represents a code system. Aliases must be declared in the file header using the Alias keyword.
 
 To set the less-common properties of a coding:
 
-`myCoding.version = "2019 International"`
+  `myCoding.version = "2019 International"`
 
-`myCoding.userSelected = true`
+  `myCoding.userSelected = true`
 
 ### CodeableConcept
 
