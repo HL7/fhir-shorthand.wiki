@@ -22,7 +22,7 @@ The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or 
 |:----------|:---------|:---------|
 | **Bold**  | A FHIR item or type | **StructureDefinition** |
 | `Code` | Shorthand term, phrase, example, or command | `Alias: LNC = http://loinc.org` |
-| Square brackets inside a code block | Indicates an item that should be substituted | `Value only [datatype]`|
+| Curly braces inside a code block | Indicates an item that should be substituted | `Value only {datatype}`|
 | _Italics_ | A file name (also used for general emphasis in text) | _myfile.fsh_ |
 | _Italics with **bold** highlight_ | Indicates a substring in the file name that should be substituted | _ig-**myigname**-config.json_ |
 
