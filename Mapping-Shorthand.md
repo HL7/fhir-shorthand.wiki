@@ -102,5 +102,24 @@ Target:   argonaut-dq-dstu2 [Argonaut-DQ-DSTU2](http://unknown.org/Argonaut-DQ-D
 * identifier.value -> Patient.value
 ```
 
+## Discussion
+
+> Please add your comments here
+
+CM: Now that I've written them all out, I kind of like E. Or something like it. Fully separating out mapping from structure/constraints makes it much cleaner.
+
+GG: yes I like E best.
+
+LM: E is good for mappings but I like B for adding documentation
+
+MK: I like bracket syntax because it can indicate choice in multiple contexts:
+* value[Quantity] // type choice
+* component[SystolicBP] // slice choice
+* CodeableConcept.Coding[1] // array choice
+
+CM: That approach would also follow on to extensions (when referencing a locally defined one or an external one):
+* extension[USCoreRaceExtension]
+* extension[http://hl7.org/fhir/StructureDefinition/bodySite]
+
 
 
