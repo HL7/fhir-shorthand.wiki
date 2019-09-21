@@ -28,11 +28,29 @@ Parent:     Observation  // corresponds to SD baseDefinition and/or type
 * category 1..1
 * category = #vital-signs
 * hasMember 0..0
+// extension:
 + PreconditionCode 0..*  // Add extension with + sign
 
 // Alternate (more explicit) syntax that might work better w/ nested elements:
 * extension[PreconditionCode] 0..*
 ```
+
+
+Example 2: Simple inheritance
+  ```
+Profile:    BodyWeight
+Parent:     VitalSignParent
+^title = "Body Weight Vital Sign"
+^description = "The mass or heaviness of the individual."
+* code = LNC#29463-7 "Body weight"
+* valueQuantity units from http://example.com/VS/kg-lb-stone-VS(required)
+* method from BodyWeightMethodVS (extensible) 
+* PreconditionCode from BodyWeightPreconditionVS (extensible)
+* bodySite 0..0
+* component 0..0
+```
+
+
 
 
 ## Discussion
