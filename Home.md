@@ -2,21 +2,21 @@ Welcome to the fhir-shorthand wiki!
 
 **The document is under development.**
 
-## Introduction
+## Overview
 
 FHIR Shorthand (FSH) is a specially-designed language for defining the content of FHIR Implementation Guides (IG). It is simple and compact, with tools to produce [Fast Healthcare Interoperability Resources (FHIR)](https://www.hl7.org/fhir/overview.html) profiles, extensions and implementation guides (IG). Because it is a _language_, written in text statements, FHIR Shorthand encourages distributed, team-based development using conventional source code control tools such as Github. FHIR Shorthand provides tooling that enables you to define a model once, and publish that model to multiple versions of FHIR.
 
 SUSHI ("SUSHI Unshortens Short Hand Inputs") is a command-line interpreter/compiler for [FHIR Shorthand (FSH)](fhir-shorthand-reference).
 
-### Purpose
+## Purpose
 
 This document describes the components and syntax of FHIR Shorthand, and how to produce an IG using the SUSHI.
 
-### Intended Audience
+## Intended Audience
 
 The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or involved with reviewing models expressed in FHIR Shorthand.
 
-### Document Conventions
+## Document Conventions
 
 | Style | Explanation | Example |
 |:----------|:---------|:---------|
@@ -26,3 +26,7 @@ The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or 
 | _Italics_ | A file name (also used for general emphasis in text) | _myfile.fsh_ |
 | _Italics with **bold** highlight_ | Indicates a substring in the file name that should be substituted | _ig-**myigname**-config.json_ |
 
+
+## Discusssion
+
+> Please add your comments here
