@@ -7,9 +7,13 @@
 
 ## Approach
 
-* Specify (non-English) language using "Language" keyword in `.fsh` files:
+* Specify language using "Language" keyword in `.fsh` files (one language for entire file)
+* Create a file with 
 
-`Language: DE`
+```
+Language: LA  // latin
+
+
 
 
 
