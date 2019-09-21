@@ -16,6 +16,4 @@ SUSHI follows the [semantic versioning](https://semver.org) convention (MAJOR.MI
 * MINOR: Contains new or modified features, while maintaining backwards compatibility within the major version.
 * PATCH: Contains minor updates and bug fixes, while maintaining backwards compatibility within the major version.
 
-For a full change log on FSH and SUSHI, see the [Release Notes](https://github.com/standardhealth/sushi/releases).
-
-## Issues
+## Discussion
