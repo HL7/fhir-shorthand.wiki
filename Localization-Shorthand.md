@@ -8,7 +8,7 @@
 ## Approach
 
 * Specify language using "Language" keyword in `.fsh` files (one language for entire file)
-* Create a file with 
+* Create a file containing translated strings, anchored by the full name of the associated element 
 
 ```
 Namespace: vitals
