@@ -8,7 +8,7 @@ FHIR Shorthand (FSH) is a specially-designed language for defining the content o
 
 ### Purpose
 
-This document describes the components and syntax of FHIR Shorthand. For a description of the SUSHI compiler, see [SUSHI User's Guide](SUSHI-Users-Guide.md).
+This document describes the components and syntax of FHIR Shorthand. For a description of the SUSHI compiler, see [SUSHI User's Guide](SUSHI-Users-Guide).
 
 ### Intended Audience
 
