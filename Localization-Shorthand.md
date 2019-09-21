@@ -2,11 +2,17 @@
 
 * Ability to add "outboard" translations to local languages without affecting the bulk of Shorthand definitions
 * One file per language per namespace containing all localizations
+* Flag or directive in a configuration file to indicate to SUSHI the desired IG language... SUSHI does the rest
+* Assume narratives are written in English unless a language keyword is present in declarations.
 
 ## Approach
 
-* Add flag to SUSHI indicating the desired IG language
-* 
+* Specify (non-English) language using "Language" keyword in `.fsh` files:
+
+`Language: DE`
+
+
+
 
 
 ## Discussion
