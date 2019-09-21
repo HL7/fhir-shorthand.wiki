@@ -10,6 +10,10 @@
 * Specify language using "Language" keyword in `.fsh` files (one language for entire file)
 * Create a file containing translated strings, anchored by the full name of the associated element 
 
+## Example
+ 
+This example assumed the carat (^) is the escape that indicates a field in the corresponding StructureDefinition
+
 ```
 Namespace: vitals
 Language: LA  // latin
