@@ -13,7 +13,11 @@
 ```
 Language: LA  // latin
 
-
+VitalSignParent^title = "Excepteur sint occaecat"
+VitalSignParent^description = "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+BodyWeight^title = "Quam viverra orci"
+BodyWeight^description = "Quam viverra orci sagittis eu."
+```
 
 
 
