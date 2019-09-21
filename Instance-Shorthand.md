@@ -9,3 +9,30 @@ Title:      "Eve Anyperson"
 * us-core-race.ombCategory.valueCoding = RACE#2106-3 "White"
 * us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
 ```
+
+Example 2: Showing assignment operator within a named slice
+  ```
+Instance:   DrDavidAnydoc
+InstanceOf: http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner
+Title:      "Dr. David Anydoc"
+* name[0].family = Anydoc
+* name[0].given[0] = David
+* name[0].suffix[0] = MD
+* identifier[npislice].value = 8274017284
+```
+
+Example 3: Showing reference to another instance (EveAnyperson)
+
+  ```
+Instance:   PrimaryCancerDiagnosis
+InstanceOf: http://hl7.org/fhir/us/mcode/StructureDefinition/onco-core-PrimaryCancerCondition
+Title:      "Primary Cancer Diagnosis"
+* subject = EveAnyperson
+* clinicalStatus = #active
+* verificationStatus = #confirmed
+* category = CCAT#problem-list-item
+* asserter = DrDavidAnydoc
+* condition-assertedDate.valueDateTime = 2019-09-13T12:30:00.0Z
+* onco-core-HistologyMorphologyBehavior-extension.valueCodeableConcept = SCT#35917007 "Adenocarcinoma, no subtype"
+* code = SCT#93864006 "Primary malignant neoplasm of lower lobe of left lung"
+```
