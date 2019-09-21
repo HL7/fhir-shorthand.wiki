@@ -62,7 +62,7 @@ Quantity can be bound to a value set or set to a fixed codes. It is counter-intu
 
 `{Quantity type} units from {value set}`
 
-`{Quantity type} units = UCUM#mm "millimeters"
+`{Quantity type} units = UCUM#mm "millimeters"`
 
 
 
