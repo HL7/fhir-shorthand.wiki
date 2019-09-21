@@ -53,3 +53,17 @@ To specify additional codings:
 `{CodeableConcept type}.coding[1] = ICD10#C80.1 "Malignant (primary) neoplasm, unspecified"`
 
 > **Note:** Arrays are zero-based.
+
+## Quantity
+
+Quantity can be bound to a value set or set to a fixed codes. It is counter-intuitive to bind a Quantity or set a Quantity to a coded value. Because this is common, the following special grammar is introduced:
+
+`{Quantity type} units = 'lb_av'  // UCUM is implicit`
+
+`{Quantity type} units from {value set}`
+
+`{Quantity type} units = UCUM#mm "millimeters"
+
+
+
+
