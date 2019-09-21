@@ -16,7 +16,7 @@ Example:
 
 ### Coding
 
-The shorthand for coding system, code, and display text is: [SYSTEM]#[code] "[Display Text]"
+The shorthand for coding system, code, and display text is: {system}#{code} "{Display Text}"
 
 Examples:
 
@@ -38,18 +38,18 @@ To set the less-common properties of a coding:
 
 The shorthand:
 
-`[CodeableConcept] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
+`{CodeableConcept type} = SCT#363346000 "Malignant neoplastic disease (disorder)"`
 
 is interpreted as:
 
-`[CodeableConcept].coding[0] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
+`{CodeableConcept type}.coding[0] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
 
 Fix the text of a CodeableConcept:
 
-`[CodeableConcept].text = "example string"`
+`{CodeableConcept type}.text = "example string"`
 
 To specify additional codings:
 
-`[CodeableConcept].coding[1] = ICD10#C80.1 "Malignant (primary) neoplasm, unspecified"`
+`{CodeableConcept type}.coding[1] = ICD10#C80.1 "Malignant (primary) neoplasm, unspecified"`
 
 > **Note:** Arrays are zero-based.
