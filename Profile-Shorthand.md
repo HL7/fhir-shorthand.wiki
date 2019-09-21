@@ -28,7 +28,8 @@ Parent:     Observation  // corresponds to SD baseDefinition and/or type
 * category 1..1
 * category = #vital-signs
 * hasMember 0..0
-+ PreconditionCode 0..*  // No precondition **code** in observation
++ PreconditionCode 0..*  // Add extension with + sign
+
 // Alternate (more explicit) syntax that might work better w/ nested elements:
 * extension[PreconditionCode] 0..*
 ```
