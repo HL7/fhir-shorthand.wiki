@@ -10,7 +10,7 @@ SUSHI ("SUSHI Unshortens Short Hand Inputs") is a command-line interpreter/compi
 
 ### Purpose
 
-This document describes the components and syntax of FHIR Shorthand. For a description of the SUSHI compiler, see [SUSHI User's Guide](SUSHI-Users-Guide).
+This document describes the components and syntax of FHIR Shorthand, and how to produce an IG using the SUSHI.
 
 ### Intended Audience
 
