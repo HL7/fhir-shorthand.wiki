@@ -1,0 +1,56 @@
+## Requirements
+
+* Codeable types include code, Coding, CodeableConcept
+* Need a way to set all properties of CodeableConcept
+* Quantity is also a codeable type, and the coding applies implicitly to the units of measure
+
+## Approach
+
+### code
+
+Primitive codes are denoted with # sign. The code system is implicit.
+
+Example:
+
+verificationStatus = #confirmed
+
+### Coding
+
+The shorthand for coding system, code, and display text is:
+
+`[SYSTEM]#[code] "[Display Text]"`
+
+
+Examples:
+
+`SCT#363346000 "Malignant neoplastic disease (disorder)"`
+
+`ICD10CM#C004  "Malignant neoplasm of lower lip, inner aspect"`
+
+`SYSTEM` is an alias for a canonical URI that represents a code system. Aliases must be declared in the file header using the keyword [`CodeSystem`](#codesystem). You cannot use the canonical URI directly in the concept grammar.
+
+To set the less-common properties of a coding:
+
+`myCoding.version = "2019 International"`
+
+`myCoding.userSelected = true`
+
+### CodeableConcept
+
+The shorthand:
+
+`[CodeableConcept] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
+
+is interpreted as:
+
+`[CodeableConcept].coding[0] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
+
+Fix the text of a CodeableConcept:
+
+`[CodeableConcept].text = "example string"`
+
+To specify additional codings:
+
+`[CodeableConcept].coding[1] = ICD10#C80.1 "Malignant (primary) neoplasm, unspecified"`
+
+> **Note:** Arrays are zero-based.
