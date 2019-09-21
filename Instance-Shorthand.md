@@ -10,6 +10,8 @@ Title:      "Eve Anyperson"
 * us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
 ```
 
+> **Note:** the "InstanceOf" keyword value can be a name of a profile rather than canonical URL, if in the same or included namespace.
+
 Example 2: Showing assignment operator within a named slice
   ```
 Instance:   DrDavidAnydoc
