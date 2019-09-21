@@ -20,7 +20,7 @@ This guide assumes you have:
 
 * Installed the latest version of the SUSHI software as documented in [FHIR Shorthand Setup and Installation](FHIR ShorthandInstall.md) (preferably installed in the `~/fsh/sushi` directory).
 * A text editor to create your FHIR Shorthand files (preferably VSCode with the _vs-code-language-fhir-shorthand_ extension, but not required).
-* Reviewed the [Shorthand Tutorial](FHIR-Shorthand-Tutorial.md).
+* Reviewed the [Shorthand Tutorial](FHIR-Shorthand-Tutorial).
 
 
 ### Document Conventions
