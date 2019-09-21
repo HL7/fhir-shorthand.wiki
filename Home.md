@@ -27,6 +27,6 @@ The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or 
 | _Italics with **bold** highlight_ | Indicates a substring in the file name that should be substituted | _ig-**myigname**-config.json_ |
 
 
-## Discusssion
+## Discussion
 
 > Please add your comments here
