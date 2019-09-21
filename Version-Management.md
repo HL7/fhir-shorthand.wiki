@@ -8,6 +8,8 @@
 
 Each `.fsh` file must declare in its header the minimum version of SUSHI compiler it requires. For example, a file that declares SUSHI 1.2 requires major version 1, at minimum, SUSHI 1.2.0.
 
+> **NOTE**: There is no guarantee that a FSH file declaring major version X will compile correcty on major version Y.
+
 SUSHI follows the [semantic versioning](https://semver.org) convention (MAJOR.MINOR.PATCH).
 
 * MAJOR: A major release has significant new functionality and potentially, grammar changes or other non-backward-compatible changes.
