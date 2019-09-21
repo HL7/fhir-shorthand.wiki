@@ -17,3 +17,5 @@ SUSHI follows the [semantic versioning](https://semver.org) convention (MAJOR.MI
 * PATCH: Contains minor updates and bug fixes, while maintaining backwards compatibility within the major version.
 
 ## Discussion
+
+> Please add comments here
