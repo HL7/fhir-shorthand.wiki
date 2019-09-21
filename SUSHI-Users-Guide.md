@@ -7,7 +7,7 @@
 
 ## Introduction
 
-SUSHI ("SUSHI Unshortens Short Hand Inputs") is a command-line interpreter/compiler for [FHIR Shorthand (FSH)](fhir-shorthand).
+SUSHI ("SUSHI Unshortens Short Hand Inputs") is a command-line interpreter/compiler for [FHIR Shorthand (FSH)](fhir-shorthand-reference).
 
 ### Purpose of this Document
 
