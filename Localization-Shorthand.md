@@ -11,7 +11,9 @@
 * Create a file with 
 
 ```
+Namespace: vitals
 Language: LA  // latin
+Version: 0.5.0
 
 VitalSignParent^title = "Excepteur sint occaecat"
 VitalSignParent^description = "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
