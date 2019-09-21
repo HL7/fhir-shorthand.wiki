@@ -1,3 +1,12 @@
+## Requirements
+
+* Ability to add "outboard" translations to local languages without affecting the bulk of Shorthand definitions
+* One file per language per namespace containing all localizations
+
+## Approach
+
+* Add flag to SUSHI indicating the desired IG language
+* 
 
 
 ## Discussion
