@@ -36,3 +36,7 @@ Title:      "Primary Cancer Diagnosis"
 * onco-core-HistologyMorphologyBehavior-extension.valueCodeableConcept = SCT#35917007 "Adenocarcinoma, no subtype"
 * code = SCT#93864006 "Primary malignant neoplasm of lower lobe of left lung"
 ```
+
+## Discussion
+
+> Add comments and suggestions here
