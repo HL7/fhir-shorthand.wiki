@@ -1,3 +1,5 @@
+> **Note**: this is speculative...
+
 ## Requirements
 
 * Separate patterns of implementation from the underlying reusable information models
