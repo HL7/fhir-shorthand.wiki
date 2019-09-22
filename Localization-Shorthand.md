@@ -12,7 +12,7 @@
 
 ## Example
  
-This example assumed the carat (^) is the escape that indicates a field in the corresponding StructureDefinition
+This example assumes the carat (^) is the escape symbol that indicates a field in the corresponding StructureDefinition
 
 ```
 Namespace: vitals
