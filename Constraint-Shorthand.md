@@ -39,7 +39,7 @@ Here are several examples of this pattern:
 
 `* bodySite from BodyLocationVS`
 
-`* bodySite MS`
+`* bodySite MS SU` or `bodySite flag MS SU`
 
 ### Cardinality Constraint
 
