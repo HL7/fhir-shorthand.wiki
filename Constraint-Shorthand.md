@@ -24,7 +24,7 @@ Here are several examples of this pattern:
 Here is a summary of supported constraint operators:
 
 | Constraint | Operator | Value  |
-|----------|---------|
+|----------|---------|---------|
 | Narrow cardinality | _none_ or `card` | `{min}..{max}` | 
 | Assign a fixed value | `=`| Any value compatible with the declared data type |
 | Narrow a data type | `substitute` | Any compatible data type |  // not sure if this is needed
