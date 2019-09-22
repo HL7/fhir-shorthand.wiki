@@ -4,13 +4,13 @@
 
 ## Approach
 
-* `constrained by` keyword
+* `obeys` keyword
 * define invariant using `Invariant` keyword
 
 ## Example
 
 ```
-* name constrained by USCoreNameInvariant
+* name obeys USCoreNameInvariant
 ```
 
 ```
