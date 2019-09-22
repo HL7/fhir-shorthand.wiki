@@ -13,15 +13,15 @@ All constraints have the following elements:
 
 Here is a summary of supported constraint operators:
 
-| Constraint | Operator | Value  |
+| Operator | Purpose | Value  |
 |----------|---------|---------|
-| Assign a fixed value | `=`| Any value compatible with the declared data type |
-| Narrow a data type | `substitute` | Any compatible data type |  // not sure if this is needed
-| Bind a value set | `from` | Value set name |
-| Slice an array element | `includes` | Any type-compatible element |
-| Narrow choices for an element | `only` | List of allowed data types, separated by `or` |
-| Narrow cardinality | _none_  | `{min}..{max}` | 
-| Assign a flag  | _none_ | list of flags (_see below_) |
+| `=` | Assign a fixed value | Any value compatible with the declared data type |
+| `substitute` | Narrow a data type |  Any compatible data type |  // not sure if this is needed
+|`from`  Bind a value set | | Value set name |
+| `includes` | Slice an array element | Any type-compatible element |
+| `only` | Narrow choices for an element | List of allowed data types, separated by `or` |
+| _none_  | Narrow cardinality | `{min}..{max}` | 
+| _none_ | Assign flags  | ?!, MS, SU (_see below_) |
 
 Cardinality and flags can be combined (see examples)
 
@@ -31,7 +31,7 @@ The following flags are available:
 * MS: This element is an element that must be supported - see MustSupport Elements
 * SU: This element is an element that is part of the summary set - see Summary Searches
 
-Here are several examples of this pattern:
+## Examples
 
 `* isPrimaryTumor = true`
 
@@ -87,7 +87,7 @@ The syntax for binding is different depending on whether the binding is in an `E
 
 ### Includes Constraint
 
-(See slicing)
+(See [slicing](slicing))
 
 ### Only Constraint
 
