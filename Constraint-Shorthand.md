@@ -3,15 +3,13 @@
 * Grammar for constraining arbitrary parts of the model (elements, slices, choices, etc.)
 * Dependent on path grammar (see ....)
 
-## Approach
+## Overview
 
 All constraints have the following elements: 
 1) Begin with an asterisk followed by a space (`* `)
 2) Shorthand path, the subject of the constraint
 3) Reserved word or phrase indicating the type of constraint
 4) The value of the constraint
-
-## Overview
 
 Here are several examples of this pattern:
 
