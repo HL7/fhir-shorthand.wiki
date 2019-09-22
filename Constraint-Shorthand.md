@@ -31,6 +31,13 @@ Here is a summary of supported constraint operators:
 | Bind a value set | `from` | Value set name |
 | Slice an array element | `includes` | Any type-compatible element |
 | Narrow choices for an element | `only` | List of allowed data types, separated by `or` |
+| Assign MustSupport,  | _none_ or `flag` | _see below_ |
+
+The following flags are available:
+
+* ?!: This element is a modifying element - see Modifier Elements
+* MS: This element is an element that must be supported - see MustSupport Elements
+* SU: This element is an element that is part of the summary set - see Summary Searches
 
 ### Cardinality Constraint
 
