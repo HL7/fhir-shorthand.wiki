@@ -1,8 +1,8 @@
 ## Requirements
 
-* Clearly separate the patterns of implementation from the underlying reusable information models
-* Specify everything to do with a use case in a new : the actors, the conformance requirements, the operations, the MustSupports, and examples
-* The same underlying models can be used in different patterns of MustSupport, different conformance requirements, etc.
+* Separate patterns of implementation from the underlying reusable information models
+* Specify artifacts associated with a use case together in a new "Template" structure: the actors, the conformance requirements, the operations, the MustSupports, and examples
+* Might be part of the IG Configuration
 
 ## Approach
 
