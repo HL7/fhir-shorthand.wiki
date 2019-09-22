@@ -11,6 +11,8 @@ All constraints have the following elements:
 3) Reserved word or phrase indicating the type of constraint
 4) The value of the constraint
 
+## Overview
+
 Here are several examples of this pattern:
 
 `* IsPrimaryTumor = true`
