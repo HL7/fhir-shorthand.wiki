@@ -1,10 +1,13 @@
-Constraints are a way to shape a general model for a particular purpose. `Property`, `Value` can be constrained. Constraint targets can be be top-level or deeply nested (the latter referred to using [FHIR Shorthand paths](#FHIR Shorthand-paths)), inherited or locally-defined.
+## Requirements
 
-Unlike keyword declarations, constraint statements do not begin with a keyword. Most constraint statements have three parts:
+* Grammar for constraining arbitrary parts of the model (elements, slices, choices, etc.)
+* Dependent on path grammar (see ....)
 
-* The subject of the constraint
-* A reserved word or phrase indicating the type of constraint
-* The constraint value being applied
+## Approach
+
+* Constraint statements begin with a shorthand path, the subject of the constraint
+* Then a reserved word or phrase indicating the type of constraint
+* Finally, the value of the constraint
 
 Here are several examples of this pattern:
 
@@ -13,7 +16,7 @@ Here are several examples of this pattern:
 |`IsPrimaryTumor = true`| `IsPrimaryTumor` | `=` | `true` |
 |`Specimen substitute TumorSpecimen` | `Specimen` | `substitute` | `TumorSpecimen` |
 | `BodyLocation from BodyLocationVS` | `BodyLocation` | `from` | `BodyLocationVS` |
-| `LanguageUsed 0..1` | `LanguageUsed` | _none_ | `0..1`
+| `LanguageUsed 0..1` | `LanguageUsed` | _none_ (or `card`) | `0..1` |
 
 Here is a summary of supported constraints:
 
