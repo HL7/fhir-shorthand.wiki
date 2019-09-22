@@ -55,7 +55,7 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 | Fix a string | `MyString = "hello world"` |
 | Fix the units associated with a `Quantity` data type choice within an Element | `MyQuantity units = UCUM#cm` |
 | Fix a value choice | `value[Quantity].value = 1.2345` |
-| Fix an array element | `category[0] = #lab</br>category[1] = #genomic-test` |
+| Fix an array element | `category[0] = #lab<br>category[1] = #genomic-test` |
 
 >**Notes:**
 >
