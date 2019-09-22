@@ -52,14 +52,13 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 | Fix a boolean value to an `Element` | `IsPrimaryTumor = true` |
 | Fix a string to an `Element`'s `Value` | `Value: string = "hello world"` |
 | Fix a code to an `Element`'s `Value` where `concept` is one of the available data types | `Value[concept] = SCT#233613009 "Pneumonia"` |
-| Fix the units associated with a `Quantity` data type choice within an Element | `Value[Quantity].Units = UCUM#cm` |
-| Fix the units associated with a `Quantity` data type choice within an Entry or Group | `MyPropertyName[Quantity].Units = UCUM#cm` |
+| Fix the units associated with a `Quantity` data type choice within an Element | `{Quantity type} units = UCUM#cm` |
+
 
 >**Notes:**
 >
->1. [Bracket notation](#bracket-notation-for-value-choices) must always be used when applying a constraint to a `Value`, if that `Value` has a choice of data types. This makes it clear which of the choices is being constrained.
+>1. Bracket notation must always be used when applying a constraint to a choice element (sliced, value[x], or choice of data types)
 >1. FHIR Shorthand allows fixed concept values to be overridden in child classes. Although this seems to violate the notion that constraints should get progressively tighter in subclasses, it is necessary when narrowing the meaning of a class characterized by a concept code. For example, the class `Pneumonia`, with fixed code, `SCT#233604007`, may have a child, `Fungal Pneumonia`, with fixed code `SCT#233613009`, the latter overriding the former. FHIR Shorthand will assume, without checking, that the code describing the child class has more constrained semantics than the code it replaces.
->1. If you only need to fix a code in one particular mapping (one version of FHIR, for example), do so using the [`fix`](#fix) keyword in the Map file and not as a constraint in the Class file.
 
 ### Append Constraint
 
