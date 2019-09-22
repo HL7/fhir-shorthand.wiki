@@ -52,33 +52,16 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 |----------|---------|
 | Fix a code to an `Element` | `ObservationCode = LNC#82810-3` |
 | Fix a value | `IsPrimaryTumor = true` |
-| Fix a string to an `Element`'s `Value` | `Value: string = "hello world"` |
-| Fix a code to an `Element`'s `Value` where `concept` is one of the available data types | `Value[concept] = SCT#233613009 "Pneumonia"` |
-| Fix the units associated with a `Quantity` data type choice within an Element | `{Quantity type} units = UCUM#cm` |
-
+| Fix a string | `MyString = "hello world"` |
+| Fix the units associated with a `Quantity` data type choice within an Element | `MyQuantity units = UCUM#cm` |
+| Fix a value choice | `value[Quantity].value = 1.2345` |
+| Fix an array element | `category[0] = #lab<br>category[1] = #genomic-test |
 
 >**Notes:**
 >
 >1. Bracket notation must always be used when applying a constraint to a choice element (sliced, value[x], or choice of data types)
 >1. FHIR Shorthand allows fixed concept values to be overridden in child classes. Although this seems to violate the notion that constraints should get progressively tighter in subclasses, it is necessary when narrowing the meaning of a class characterized by a concept code. For example, the class `Pneumonia`, with fixed code, `SCT#233604007`, may have a child, `Fungal Pneumonia`, with fixed code `SCT#233613009`, the latter overriding the former. FHIR Shorthand will assume, without checking, that the code describing the child class has more constrained semantics than the code it replaces.
 
-### Append Constraint
-
--- PROBABLY NEED TO REVISIT THIS
-
-The append `+=` operator is similar to the fixed value (`=`) operator, but it applies to a repeating `Property` (upper cardinality >1). The `Property` must be an `Element` whose data type is `concept`. The operator appends a fixed `concept` to the array `Property`.  You can use the `+=` operation repeatedly on the same `Property`, only limited by the upper cardinality.
-
-Example: Insert two values into an array of categories:
-
-```
-Property:  Category 0..*
-...
-
-Category += LNC#54511-1 "Behavior"
-Category += OBSCAT#social-history "Social History"
-```
-
->**Note:** Appending other data types is not supported.
 
 ### Substitute Constraint
 
