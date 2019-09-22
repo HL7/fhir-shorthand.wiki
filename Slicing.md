@@ -1,8 +1,9 @@
+## Requirements
 
 
+## Approach
 
-
-The `includes` constraint is used to specify that a repeating `Property` (array) should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
+The `includes` constraint is used to specify that an array element should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
 
 The `includes` statement has several requirements:
 <!--  Carmela - something not quite right in 2nd bullet -->
@@ -55,3 +56,7 @@ Definition: "The blood pressure during left ventricle contraction."
 * value[x] only Quantity
 * valueQuantity units = UCUM#mm[Hg] "mmHg"
 ```
+
+## Comments
+
+> Comments and discussion here 
