@@ -5,30 +5,30 @@
 
 ## Approach
 
-* Constraint statements begin with a shorthand path, the subject of the constraint
-* Then a reserved word or phrase indicating the type of constraint
-* Finally, the value of the constraint
+All constraints have the following elements: 
+1) Begin with an asterisk followed by a space (`* `)
+2) Shorthand path, the subject of the constraint
+3) Reserved word or phrase indicating the type of constraint
+4) The value of the constraint
 
 Here are several examples of this pattern:
 
-| Example | Subject | Reserved word | Value applied |
-|----------|---------|---------|---------|
-|`IsPrimaryTumor = true`| `IsPrimaryTumor` | `=` | `true` |
-|`Specimen substitute TumorSpecimen` | `Specimen` | `substitute` | `TumorSpecimen` |
-| `BodyLocation from BodyLocationVS` | `BodyLocation` | `from` | `BodyLocationVS` |
-| `LanguageUsed 0..1` | `LanguageUsed` | _none_ (or `card`) | `0..1` |
+`* IsPrimaryTumor = true`
 
-Here is a summary of supported constraints:
+`* Specimen substitute TumorSpecimen`
 
-| To do this.. | Use this Keyword or Pattern | Applies to |
-|----------|---------|---------|
-| [Narrow cardinality](#cardinality-constraint) | `{min}..{max}` | `Property` |
-| [Assign a fixed value](#fixed-value-constraint) | `=`| `Property` or <code>Value[<i>choice</i>]</code> |
-| [Append a fixed value to an array](#append-constraint) | `+=` | Array `Property` |
-| [Narrow a data type](#substitute-constraint) | `substitute` | `Property` or <code>Value[<i>choice</i>]</code> |
-| [Bind a value set](#value-set-binding-constraint) | `from` | `Property` or <code>Value[<i>choice</i>]</code> |
-| [Slice an array](#includes-constraint) | `includes` | Array `Property` |
-| [Narrow choices for a value](#only-constraint) | `only` | `Value` |
+`* BodyLocation from BodyLocationVS`
+
+Here is a summary of supported constraint operators:
+
+| Constraint | Operator | Value  |
+|----------|---------|
+| Narrow cardinality | _none_ or `card` | `{min}..{max}` | 
+| Assign a fixed value | `=`| Any value compatible with the declared data type |
+| Narrow a data type | `substitute` | Any compatible data type |  // not sure if this is needed
+| Bind a value set | `from` | Value set name |
+| Slice an array element | `includes` | Any type-compatible element |
+| Narrow choices for an element | `only` | List of allowed data types, separated by `or` |
 
 ### Cardinality Constraint
 
@@ -49,7 +49,7 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 | To do this... | Example |
 |----------|---------|
 | Fix a code to an `Element` | `ObservationCode = LNC#82810-3` |
-| Fix a boolean value to an `Element` | `IsPrimaryTumor = true` |
+| Fix a value | `IsPrimaryTumor = true` |
 | Fix a string to an `Element`'s `Value` | `Value: string = "hello world"` |
 | Fix a code to an `Element`'s `Value` where `concept` is one of the available data types | `Value[concept] = SCT#233613009 "Pneumonia"` |
 | Fix the units associated with a `Quantity` data type choice within an Element | `{Quantity type} units = UCUM#cm` |
