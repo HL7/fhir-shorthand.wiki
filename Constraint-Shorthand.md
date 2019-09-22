@@ -8,20 +8,22 @@
 All constraints have the following elements: 
 1) Begin with an asterisk followed by a space (`* `)
 2) Shorthand path, the subject of the constraint
-3) Reserved word or phrase indicating the type of constraint
+3) Reserved word or phrase indicating the type of constraint (except cardinality and flags)
 4) The value of the constraint
 
 Here is a summary of supported constraint operators:
 
 | Constraint | Operator | Value  |
 |----------|---------|---------|
-| Narrow cardinality | _none_ or `card` | `{min}..{max}` | 
 | Assign a fixed value | `=`| Any value compatible with the declared data type |
 | Narrow a data type | `substitute` | Any compatible data type |  // not sure if this is needed
 | Bind a value set | `from` | Value set name |
 | Slice an array element | `includes` | Any type-compatible element |
 | Narrow choices for an element | `only` | List of allowed data types, separated by `or` |
-| Assign a flag  | _none_ or `flag` | comma separated list of flags (_see below_) |
+| Narrow cardinality | _none_  | `{min}..{max}` | 
+| Assign a flag  | _none_ | list of flags (_see below_) |
+
+Cardinality and flags can be combined (see examples)
 
 The following flags are available:
 
@@ -35,11 +37,11 @@ Here are several examples of this pattern:
 
 `* specimen only TumorSpecimen`
 
-`* bodySite 1..1`
-
 `* bodySite from BodyLocationVS`
 
-`* bodySite MS SU` or `bodySite flag MS SU`
+`* bodySite 1..1`
+
+`* bodySite MS SU` or `bodySite 1..1 MS SU`
 
 ### Cardinality Constraint
 
