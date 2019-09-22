@@ -11,14 +11,6 @@ All constraints have the following elements:
 3) Reserved word or phrase indicating the type of constraint
 4) The value of the constraint
 
-Here are several examples of this pattern:
-
-`* IsPrimaryTumor = true`
-
-`* Specimen substitute TumorSpecimen`
-
-`* BodyLocation from BodyLocationVS`
-
 Here is a summary of supported constraint operators:
 
 | Constraint | Operator | Value  |
@@ -29,13 +21,25 @@ Here is a summary of supported constraint operators:
 | Bind a value set | `from` | Value set name |
 | Slice an array element | `includes` | Any type-compatible element |
 | Narrow choices for an element | `only` | List of allowed data types, separated by `or` |
-| Assign MustSupport,  | _none_ or `flag` | _see below_ |
+| Assign a flag  | _none_ or `flag` | comma separated list of flags (_see below_) |
 
 The following flags are available:
 
 * ?!: This element is a modifying element - see Modifier Elements
 * MS: This element is an element that must be supported - see MustSupport Elements
 * SU: This element is an element that is part of the summary set - see Summary Searches
+
+Here are several examples of this pattern:
+
+`* isPrimaryTumor = true`
+
+`* specimen only TumorSpecimen`
+
+`* bodySite 1..1`
+
+`* bodySite from BodyLocationVS`
+
+`* bodySite MS`
 
 ### Cardinality Constraint
 
@@ -66,16 +70,6 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 >
 >1. Bracket notation must always be used when applying a constraint to a choice element (sliced, value[x], or choice of data types)
 >1. FHIR Shorthand allows fixed concept values to be overridden in child classes. Although this seems to violate the notion that constraints should get progressively tighter in subclasses, it is necessary when narrowing the meaning of a class characterized by a concept code. For example, the class `Pneumonia`, with fixed code, `SCT#233604007`, may have a child, `Fungal Pneumonia`, with fixed code `SCT#233613009`, the latter overriding the former. FHIR Shorthand will assume, without checking, that the code describing the child class has more constrained semantics than the code it replaces.
-
-
-### Substitute Constraint
-
-The `substitute` keyword constrains the data type of an `Element`. The new data type that is substituted for the original _must_ be a subclass of the original data type.
-
-| Example | Interpretation |
-|----------|---------|
-| `Specimen substitute TumorSpecimen` | Constrain `Specimen` to be a `TumorSpecimen` |
-| `Value[Quantity] substitute SimpleQuantity`| Constrain a `Value`'s `Quantity` data type to `SimpleQuantity` |
 
 ### Value Set Binding Constraint
 
