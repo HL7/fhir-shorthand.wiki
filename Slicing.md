@@ -13,21 +13,22 @@ The `includes` statement has several requirements:
 * The keyword `includes` is repeated for each item the array should contain.
 * The `includes` constraint does not apply to `Element Value`.
 
-Here is an example:
+Here is an example, using TumorSize observation
 
 ```
-Property: Measurement 0..*  // the array property
-...
-
-Measurement
-includes TumorLength 1..1
-includes TumorWidth 0..1
-includes TumorDepth 0..1
+* component.value[x] only Quantity
+* component.slice[0] =  TumorLength 1..1
+* component.slice[1] =  TumorWidth 0..1
+* component.slice[2] =  TumorDepth 0..1
 ```
+requires the following slice definitions:
 
->**Note:** `TumorLength`, `TumorWidth`, and `TumorDepth` all must inherit from `Measurement`, because the members of the `Measurement` array must be `Measurements`.
+```
+Slice:  TumorLength
+Slices: TumorSize.component
+* code = LNC# " " // CodeableConcept
+* 
 
->**Note:** When using `includes`, special mapping syntax is required. See [Slicing](#slicing).
 
 
 
