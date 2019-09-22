@@ -41,19 +41,9 @@ Here are several examples of this pattern:
 
 `* bodySite 1..1`
 
-`* bodySite MS SU` or `bodySite 1..1 MS SU`
+`* bodySite MS SU`
 
-### Cardinality Constraint
-
-Cardinality defines the number of repeats that can exist for a `Property`. Cardinality is specified using FHIR syntax, {min}..{max}, where the first integer indicates the minimum repeats (0 implying optional), and the second digit expresses the upper bound on the number of repeats. To express no upper bound, an asterisk _*_ is used. When constraining cardinality, you can only narrow the previously declared cardinality. The cardinality constraint only applies to `Property`.
-
-| Declaration | Constraint | Subsequent Constraint |
-|----------|----------|----------|
-| `Property: LanguageUsed 0..*` | `LanguageUsed  0..1` | `LanguageUsed  0..0` |
-| `Property: GovernmentIssuedID  0..*` | `GovernmentIssuedID 1..*` | `GovernmentIssuedID 1..1` |
-| `Property: Status 1..1`| <del>`Status 0..1`</del> | _invalid_|
-
->**Note:** By constraining a `Property` to 0..0, you effectively remove the `Property`. Use 0..0 with caution, because if an instance _does_ include that `Property`, the instance will fail validation and may be rejected.
+`* bodySite 1..1 MS SU`
 
 ### Fixed Value Constraint
 
@@ -88,84 +78,16 @@ FHIR Shorthand uses the [binding strengths defined in FHIR](https://www.hl7.org/
 * **example** (weakest) indicates that the code may come from anywhere; the specified value set is for example purposes only.
 
 The following rules apply to binding in FHIR Shorthand:
-<!-- note to reviewers - context = FHIR Shorthand, reserved words are ticked not bolded  -->
+
 * If no binding strength is specified, the binding is assumed to be `required`.
 * When further constraining an existing binding, the binding strength can stay the same or be made tighter (e.g., replacing a `preferred` binding with an `extensible` or `required` binding), but never loosened.
 * Constraining may leave the binding strength the same and change the value set instead. However, certain changes permitted in FHIR Shorthand may violate [FHIR profiling principles](http://hl7.org/fhir/R4/profiling.html#binding-strength). In particular, FHIR will permit a `required` value set to be replaced by another `required` value set only if the codes in the new value set are a subset of the codes in the original value set. For `extensible` bindings, the new value set can contain codes not in the existing value set, but additional codes _should not_ have the same meaning as existing codes in the base value set.
 
 The syntax for binding is different depending on whether the binding is in an `Element` or another class (`Abstract`, `Entry`, or `Group`).
 
-#### Value Set Binding - Element
-
-The following syntax is allowable when binding an `Element` to a value set:
-
-<pre>
-Value from <i>valueset</i>
-
-Value from <i>valueset</i> (<i>binding strength</i>)
-
-Value[<i>data type</i>] from <i>valueset</i> (<i>binding strength</i>)
-</pre>
-
-For example:
-
-```
-Value from TerminationReasonVS
-
-Value from http://hl7.org/fhir/ValueSet/condition-clinical (preferred)
-
-Value[AgeGroup] from AgeGroupVS (extensible)
-```
-
->**Note:** You _must_ specify which data type the binding applies to if the `Value` has multiple choices (the third pattern, above).
-
-#### Value Set Binding - Entry, Abstract, or Group
-
-The following syntax is allowable when binding a value set to Entry, Abstract, or Group:
-
-<pre>
-<i>Path</i> from <i>valueset</i>
-
-<i>Path</i> from <i>valueset</i> (<i>binding strength</i>)
-</pre>
-
-where the _Path_ must end at an `Element` whose `Value` includes a `concept` data type.
-For example:
-
-```
-ClinicalStatus from http://hl7.org/fhir/ValueSet/condition-clinical
-
-ReasonCode from ReasonCodeVS (extensible)
-
-BodyLocation.Code from BloodPressureBodyLocationVS (extensible)
-```
-
 ### Includes Constraint
 
-The `includes` constraint is used to specify that a repeating `Property` (array) should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
-
-The `includes` statement has several requirements:
-<!--  Carmela - something not quite right in 2nd bullet -->
-* The classes included in the array must conform to the data type of the array. For example, if the array is `Identifier 0..*`, the classes included in the array must inherit from `Identifier`.
-* Cardinality of each inclusion must be specified, and must fit the cardinality of the array. For example, if the array `Property` has a finite maximum cardinality, you cannot include an `Element` with cardinality 0..*.
-* The keyword `includes` is repeated for each item the array should contain.
-* The `includes` constraint does not apply to `Element Value`.
-
-Here is an example:
-
-```
-Property: Measurement 0..*  // the array property
-...
-
-Measurement
-includes TumorLength 1..1
-includes TumorWidth 0..1
-includes TumorDepth 0..1
-```
-
->**Note:** `TumorLength`, `TumorWidth`, and `TumorDepth` all must inherit from `Measurement`, because the members of the `Measurement` array must be `Measurements`.
-
->**Note:** When using `includes`, special mapping syntax is required. See [Slicing](#slicing).
+(See slicing)
 
 ### Only Constraint
 
