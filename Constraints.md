@@ -87,60 +87,24 @@ The syntax for binding is different depending on whether the binding is in an `E
 
 ### Includes Constraint
 
+The `includes` constraint 
 (See [slicing](slicing))
 
-### Only Constraint
+### `Only` Constraint
 
-`Element Value` can have multiple data types. Use the `only` constraint in an `Element` to narrow the choice of data types. The `only` constraint can be applied to a `Value` that has multiple choices. The grammar of `only` constraints varies depending on whether the constraint appears in an `Element`, or another class type.
-<!-- Carmela - figure out what happened to the <datatype> info -->
-| In the class... | Use the grammar... |
-|----------|---------|
-| `Element` | <code>Value only <i>datatype</i></code>  |
-| `Element` | <code>Value only <i>datatype1</i> or <i>datatype2</i> or <i>datatype3</i></code> etc.  |
-| `Entry` or `Group` | <code><i>Property</i> only <i>datatype</i></code> |
+An element can have multiple data type choices. The `only` constraint is used to narrow the choice of data types. The general pattern of an `only` constraint is:
 
->**Note**: The <code><i>Property</i> only <i>datatype</i></code> syntax is allowed only for a single data type; to constrain to multiple choices, use the `substitute` constraint (see Example 2, below)
+`{choice element} only {data type 1} or {data type 2} or ...`
 
-**Example 1:** Multiple data types narrowed to a single data type
-
+Examples:
 ```
-Element: Priority
-Value: integer or concept
-
-Element: IntegerPriority
-Parent: Priority
-Value only integer
-
-// Both of the following are legal and have the same effect:
-
-Group:  Alarm-One
-Property: Priority
-Priority only integer
-
-Group:  Alarm-Two
-Property: Priority
-Priority substitute IntegerPriority
+Profile: LaboratoryObservation
+Parent:  Observation
+* performer only Practitioner
 ```
 
-**Example 2:** Multiple data types narrowed to a smaller number of choices
-<!-- Carmela fix the last comment -->
 ```
-Element:  Answer
-Description:  "A potential answer with many different allowed data types."
-Value:  integer or date or time or string or concept // example of many choices
-
-Element: TemporalAnswer
-Parent:  Answer
-Description: "An answer that's either a date or time"
-Value only date or time   // valid example
-
-Group: QuestionAndAnswer
-Property: Question // definition not included in example
-Property: Answer
-
-Group: QuestionWithTemporalAnswer
-Parent: QuestionAndAnswer
-Description: "A question whose answer is a date or a time"
-Answer substitute TemporalAnswer  
-// Do not use one of these patterns: "Answer only date or time" or "Answer only TemporalAnswer"
+Extension: cqf-initiatingNonPractitionerPerson
+Parent:    http://hl7.org/fhir/StructureDefinition/cqf-initiatingPerson
+* valueReference only Person or Patient or RelatedPerson
 ```
