@@ -16,7 +16,6 @@ Here is a summary of supported constraint operators:
 | Operator | Purpose | Value  |
 |----------|---------|---------|
 | `=` | Assign a fixed value | Any value compatible with the declared data type |
-| `substitute` | Narrow a data type |  Any compatible data type |  // not sure if this is needed
 |`from` | Bind a value set | Value set name |
 | `includes` | Slice an array element | Any type-compatible element |
 | `only` | Narrow choices for an element | List of allowed data types, separated by `or` |
