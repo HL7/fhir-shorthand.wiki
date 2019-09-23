@@ -22,6 +22,7 @@ Here is a summary of supported constraint operators:
 | `obeys` | Specify an invariant | The name of an invariant |
 | _none_  | Narrow cardinality | `{min}..{max}` | 
 | _none_ | Assign flags  | ?!, MS, SU (_see below_) |
+| -> | Define a mapping | any |
 
 Cardinality and flags can be combined (see examples)
 
