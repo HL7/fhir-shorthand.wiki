@@ -124,10 +124,10 @@ CM: That approach would also follow on to extensions (when referencing a locally
 * extension[USCoreRaceExtension]
 * extension[http://hl7.org/fhir/StructureDefinition/bodySite]
 
-MK: Taking a closer look at Option E, isn't this more accurate:
+MK: Taking a closer look at Option E, isn't this more accurate? I removed the "Patient" from the target mapping since that's defined in the root.
 
 ```
-Alias: ARGO1 = http://unknown.org/Argonaut-DQ-DSTU2
+Alias: ARGO1 = http://unknown.org/Argonaut-DQ-DSTU2   // this is optional
 
 Profile:    USCorePatientProfileMappingOptionE
 // Snipping out metadata irrelevant to this discussion
@@ -142,11 +142,11 @@ Mapping:  USCorePatientToArgonaut
 Source:   USCorePatientMappingOptionE
 Target:   ARGO1  
 * $root -> Patient
-* extension[USCoreRaceExtension] -> Patient.extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]
-* extension[USCoreEthnicityExtension] -> Patient.extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]
-* extension[USCoreBirthSexExtension] -> Patient.extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-birthsex]
-* identifier -> Patient.identifier
-* identifier.system -> Patient.identifier.system
-* identifier.value -> Patient.identifier.value
+* extension[USCoreRaceExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]
+* extension[USCoreEthnicityExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]
+* extension[USCoreBirthSexExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-birthsex]
+* identifier -> identifier
+* identifier.system -> identifier.system
+* identifier.value -> identifier.value
 ```
 
