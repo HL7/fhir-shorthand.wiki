@@ -18,7 +18,9 @@ Example:
 
 ### Coding
 
-The shorthand for coding system, code, and display text is: {system}#{code} "{Display Text}"
+The shorthand for coding system, code, and display text is:
+
+`{system}#{code} "{Display Text}"`
 
 Examples:
 
