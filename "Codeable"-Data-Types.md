@@ -8,7 +8,9 @@
 
 ### code
 
-Primitive codes are denoted with # sign. The code system is implicit. The shorthand is `{code type} = #{code}`
+Primitive codes are denoted with # sign. The code system is implicit. The shorthand is:
+
+`{codeable type} = #{code}`
 
 Example:
 
