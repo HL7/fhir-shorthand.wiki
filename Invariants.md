@@ -25,10 +25,12 @@ XPath:      "f:given or f:family"
 
 MK: Here we are bumping into the keyword versus escape syntax problem. Alternatively, this could be done as follows:
 
+```
 Invariant:  USCoreNameInvariant
 Description: "Patient.name.given  or Patient.name.family or both SHALL be present"
 ^id = us-core-8
 ^expression = "family.exists() or given.exists()"
 ^xPath = "f:given or f:family"
+```
 
 ...and maybe even the description/definition should be an escape rather than a keyword. Feedback, please!
