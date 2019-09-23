@@ -4,8 +4,8 @@
 
 ## Approach
 
-* `obeys` keyword
-* define invariant using `Invariant` keyword
+* `obeys` constraint operator
+* Declare the invariant using the `Invariant` keyword
 
 ## Example
 
