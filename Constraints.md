@@ -33,7 +33,7 @@ The following flags are available:
 
 ## Examples
 
-`* isPrimaryTumor = true`
+`* extension[isPrimaryTumor] = true`
 
 `* specimen only TumorSpecimen`
 
@@ -95,6 +95,8 @@ The `includes` constraint
 An element can have multiple data type choices. The `only` constraint is used to narrow the choice of data types. The general pattern of an `only` constraint is:
 
 `{choice element} only {data type 1} or {data type 2} or ...`
+
+The data types must be consistent with the specified data types of the choice element. The restriction list may be a subset of the declared types, or a profile that inherits from one of the declared types.
 
 Examples:
 ```
