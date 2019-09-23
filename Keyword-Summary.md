@@ -7,7 +7,7 @@
 
 ### File-Level Keywords
 
-| Keyword | Purpose | Data Type |
+| Keyword | Purpose | Value |
 |----------|---------|---------|
 | [`Alias`](#alias) | Defines an alias for a URL or OID | uri, url, or oid  |
 | [`FHIRVersion`](#sushi) | The target version of FHIR | version string |
