@@ -10,7 +10,7 @@
 
 Primitive codes are denoted with # sign. The code system is implicit. The shorthand is:
 
-`{codeable type} = #{code}`
+`{code type} = #{code}`
 
 Example:
 
@@ -20,7 +20,7 @@ Example:
 
 The shorthand for coding system, code, and display text is:
 
-`{system}#{code} "{Display Text}"`
+`{Coding type} = {system}#{code} "{Display Text}"`
 
 Examples:
 
@@ -44,15 +44,15 @@ The shorthand:
 
 `{CodeableConcept type} = SCT#363346000 "Malignant neoplastic disease (disorder)"`
 
-is interpreted as:
+which is interpreted as the first Coding in the CodeableConcept.Coding array:
 
 `{CodeableConcept type}.coding[0] = SCT#363346000 "Malignant neoplastic disease (disorder)"`
 
-Fix the text of a CodeableConcept:
+To fix the text of a CodeableConcept:
 
 `{CodeableConcept type}.text = "example string"`
 
-To specify additional codings:
+To specify alternative Codings:
 
 `{CodeableConcept type}.coding[1] = ICD10#C80.1 "Malignant (primary) neoplasm, unspecified"`
 
@@ -60,13 +60,13 @@ To specify additional codings:
 
 ## Quantity
 
-Quantity can be bound to a value set or set to a fixed codes. It is counter-intuitive to bind a Quantity or set a Quantity to a coded value. Because this is common, the following special grammar is introduced:
+Quantity can be bound to a value set or set to a fixed codes. The value set or CodeableConcept is interpreted as the units of the Quantity. It is counter-intuitive to bind a Quantity or set a Quantity to a coded value, but because this is common, the following special grammar with `units` operator is introduced:
 
-`{Quantity type} units = 'lb_av'  // UCUM is implicit`
+`{Quantity type} units = 'lb_av'  // UCUM is implicit when single quotes are used`
 
 `{Quantity type} units from {value set}`
 
-`{Quantity type} units = UCUM#mm "millimeters"`
+`{Quantity type} units = UCUM#mm "millimeters"`  // UCUM is alias for http://unitsofmeasure.org
 
 
 ## Discussion
