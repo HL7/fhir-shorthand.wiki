@@ -9,12 +9,12 @@
 
 | Keyword | Purpose | Value |
 |----------|---------|---------|
-| [`Alias`](#alias) | Defines an alias for a URL or OID | uri, url, or oid  |
-| [`FHIRVersion`](#sushi) | The target version of FHIR | version string |
-| [`Language`](#language) | Declares the language for the definitions and narrative parts of the file | language ISO code |
-| [`Namespace`](#namespace) | Associate a `.fsh` file with a namespace | namespace name |
-| [`Version`](#sushi) | The minimum version of SUSHI for processing the file | version string |
-| [`Uses`](#uses) | Import namespace(s) | namespace name |
+| `Alias`| Defines an alias for a URL or OID | uri, url, or oid  |
+| `FHIRVersion` | The target version of FHIR | version string |
+| `Language` | Declares the language for the definitions and narrative parts of the file | language ISO code |
+| `Namespace` | Associate a `.fsh` file with a namespace | namespace name |
+| `Version` | The minimum version of SUSHI for processing the file | version string |
+| `Uses` | Import namespace(s) | namespace name |
 
 ### Profile and Extension Keywords
 
