@@ -63,7 +63,7 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 >1. Bracket notation must always be used when applying a constraint to a choice element (sliced, value[x], or choice of data types)
 >1. FHIR Shorthand allows fixed concept values to be overridden in child classes. Although this seems to violate the notion that constraints should get progressively tighter in subclasses, it is necessary when narrowing the meaning of a class characterized by a concept code. For example, the class `Pneumonia`, with fixed code, `SCT#233604007`, may have a child, `Fungal Pneumonia`, with fixed code `SCT#233613009`, the latter overriding the former. FHIR Shorthand will assume, without checking, that the code describing the child class has more constrained semantics than the code it replaces.
 
-### Value Set Binding Constraint
+### Value Set Binding `from` Constraint
 
 Binding is the process of associating an `Element` with a set of possible values.
 
@@ -85,12 +85,12 @@ The following rules apply to binding in FHIR Shorthand:
 
 The syntax for binding is different depending on whether the binding is in an `Element` or another class (`Abstract`, `Entry`, or `Group`).
 
-### Includes Constraint
+### The Slicing `includes` Constraint
 
 The `includes` constraint 
 (See [slicing](slicing))
 
-### `Only` Constraint
+### Data Type Restriction `only` Constraint
 
 An element can have multiple data type choices. The `only` constraint is used to narrow the choice of data types. The general pattern of an `only` constraint is:
 
