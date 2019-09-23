@@ -1,3 +1,6 @@
+Captured some discussion from Zulip:
+
+CM:
 Option A: mapping statements adjacent to constraint statements
 
 ```
