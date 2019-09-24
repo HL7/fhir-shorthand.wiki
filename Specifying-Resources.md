@@ -6,9 +6,9 @@
 
 ## Approach
 
-Very similar to CIMPL, replacing some keywords:
-Group -> Backbone
-Value -> Type (makes it more clear what is being declared)
+Very similar to CIMPL, replacing some keywords: 
+*nGroup -> Backbone
+* Value -> Type (makes it more clear that this is a data type declaration)
 
 ## Example
 
@@ -27,7 +27,7 @@ Property: onset 0..1 SU
 // skip some 
 Property: stage
 * stage obeys con-1
-
+* stage from http://hl7.org/fhir/ValueSet/condition-stage (example)
 
 Element: identifier
 Description: "External Ids for this condition"
@@ -48,13 +48,19 @@ Definition: "Estimated or actual date or date-time the condition began, in the o
 Type: dateTime or Age or Period or Range or String
 Comments: "Age is generally used when the patient reports an age at which the Condition began to occur."
 
+// Code[onsetDateTime]: SCT#298059007 "Date of onset (observable entity)"
+// Code[onsetAge]: SCT#445518008 "Age of onset of clinical finding (observable entity)"  <-- no code representing age or date of onset
+
 Backbone: stage
 Description: "Stage/grade, usually assessed formally"
 Property: summary 0..1
 Property: assessment 0..*
 Property: type 0..1   // common name like "type" brings up a scoping issue
 
-
+Element: summary
+Description: "Simple summary (disease specific)"
+Definition: "A simple summary of the stage such as "Stage 3". The determination of the stage is disease-specific."
+Type: CodeableConcept
 
 
 // --------- Invariants ---------------
