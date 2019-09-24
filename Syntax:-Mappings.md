@@ -1,3 +1,39 @@
+## Requirements
+* Specify mappings to other representations and standards, following current FHIR mapping semantics
+* For readability, separate mappings from other definitions
+
+## Approach
+
+
+
+## Examples
+```
+Alias: ARGO1 = http://unknown.org/Argonaut-DQ-DSTU2   // this is optional
+
+Profile:    USCorePatientProfileMappingOptionE
+// Snipping out metadata irrelevant to this discussion
+* extension[USCoreRaceExtension] MS 0..1
+* extension[USCoreEthnicityExtension] MS 0..1
+* extension[USCoreBirthSexExtension] MS 0..1
+* identifier MS 1..*
+* identifier.system MS 1..1
+* identifier.value MS 1..1
+
+Mapping:  USCorePatientToArgonaut
+Source:   USCorePatientMappingOptionE
+Target:   ARGO1  
+* $root -> Patient
+* extension[USCoreRaceExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]
+* extension[USCoreEthnicityExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]
+* extension[USCoreBirthSexExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-birthsex]
+* identifier -> identifier
+* identifier.system -> identifier.system
+* identifier.value -> identifier.value
+```
+
+## Discussion
+
+
 Captured some discussion from Zulip:
 
 CM:
@@ -125,7 +161,6 @@ CM: That approach would also follow on to extensions (when referencing a locally
 * extension[http://hl7.org/fhir/StructureDefinition/bodySite]
 
 MK: Taking a closer look at Option E, isn't this more accurate? I removed the "Patient" from the target mapping since that's defined in the root.
-
 ```
 Alias: ARGO1 = http://unknown.org/Argonaut-DQ-DSTU2   // this is optional
 
@@ -149,4 +184,5 @@ Target:   ARGO1
 * identifier.system -> identifier.system
 * identifier.value -> identifier.value
 ```
+
 
