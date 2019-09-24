@@ -1,13 +1,7 @@
 ## Requirements
 
-## Approach
-
-## Example
-
-## Requirements
-
-* Explore the possibility of maintaining Resources in FSH
-* Possibly easier for Work Groups to manage their Resources
+* Similar to specifying Resources
+* Could make easier for clinicians to understand requirements
 
 ## Approach
 
@@ -47,6 +41,3 @@ Datatype: Quantity
 
 > Comments and critiques
 
-## Comments
-
-> Discussion here
