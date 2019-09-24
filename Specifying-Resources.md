@@ -12,29 +12,19 @@ Value -> Datatype (makes it more clear what is being declared)
 ## Example
 
 ```
-Model: MyClass
-Parent: MyParent
-Description: "A logical model class."
-Property: foo 0..1
-Property: bar 0..*
+Resource: Condition
+Parent: DomainResource
+Description: "Detailed information about conditions, problems or diagnoses."
+Property: identifier 0..* SU 
+Property: clinicalStatus 0..1 ?! SU
+Property: verificationStatus 0..1 ?! SU
+* clinicalStatus obeys con-5
 
-Element: foo
-Description: "An element"
-Datatype: string or CodeableConcept
+Element: identifier
+Description: "External Ids for this condition"
+Datatype: Identifier
 
-Backbone: bar
-Description: "A backbone element"
-Element: baz 0..1
-Element: qux 0..*
-
-Element: baz
-Description: "Element in the backbone"
-Datatype: Patient or Provider
-
-Element: qux
-Description: "Another element in the backbone"
-Datatype: Quantity
-
+etc...
 ```
 
 ## Discussion
