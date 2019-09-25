@@ -2,3 +2,35 @@
 
 * Ability to be explicit about what choice is referred to, such as value[x] or a particular slice (diastolic versus systolic observation component), or for a value like reference(Observation | Condition)
 
+## Approach
+
+Path grammar that allows you to refer to any part of a logical model, resource, or profile, regardless of nesting. This section outlines FSH path grammar, used to specify constraints and more.
+
+### Dot Notation
+
+Dot notation is used to denote nested properties. The path lists the properties in order, separated by a dot (.) For example, if `Patient` has a `contactPoint` property, and `contactPoint` has a `priority` property, then the path is `Patient.contactPoint.priority`.
+
+### Resources or Profiles End Paths
+
+A resource or profile can appear in a path only as its _final component_.
+
+For example, if `Procedure` has a `subject`, and subject is a `Patient` has a `Gender` property, then `Procedure.subject` is a valid path, but `Procedure.subject.gender` is not, because it crosses into the Patient resource.
+
+### Bracket Notation for Value Choices
+
+An element can offer a choice of data types. Bracket notation is used to refer to a particular value choice. 
+
+Example:
+
+```
+Element: Priority
+Type: integer or CodeableConcept
+
+Profile: TransferProcedure
+Parent: Procedure
+Property: Priority 0..1
+Priority[CodeableConcept] = SCT#394849002 "High Priority" // not Value[concept]
+```
+
+
+## Discussion
