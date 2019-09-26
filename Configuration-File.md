@@ -1,8 +1,8 @@
 ## Requirements
 
-* Ability to list profiles, extensions, value sets, examples, search parameters, and operations to be included in an IG
-* Use case templates -- if considered distinct from profiles -- could be included
-* Includes a language target
+* The Configuration file provides a place for parameters and directives to SUSHI that define an IG
+* Should list profiles, extensions, value sets, examples, search parameters, and operations that are to be included in an IG produced by SUSHI
+* Must include a language that the IG will be rendered in
 * Includes a target FHIR version (not sure -- perhaps the version at the .fsh file level?)
 * IG Configuration should contain the identifiers of the IG: 
 
