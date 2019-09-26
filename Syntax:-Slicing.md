@@ -1,11 +1,21 @@
 ## Requirements
 
-[FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
+FSH needs to serve two different audiences in regard to slicing:
+1. Advanced profile authors: may need full control over all aspects of slicing
+2. Novice profile authors: desire a user-friendly (semi-automatic) slicing solution
 
-### To start a slice group
+FHIR allows authors to:
+1. Define new slice groups and slices (likely our primary use case)
+2. Add new discriminators to inherited slice groups
+3. Add new slices to inherited slice groups
+4. Constrain slices in inherited slice groups
+5. Reslice (i.e., slices in slices)
+
+### [FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
 
 #### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
 
+Starting a new slice group:
 * **slicing (Element 0..1)**: This element is sliced - slices follow. + Rule: If there are no discriminators, there must be a definition
   * **discriminator (Element 0..*)**: Element values that are used to distinguish the slices
     * **type (code 1..1)**: value | exists | pattern | type | profile
@@ -14,15 +24,13 @@
   * **ordered (boolean 0..1)**: If elements must be in same order as slices
   * **rules (code 1..1)**: closed | open | openAtEnd
 
-### For each slice in the group
-
-#### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
-
+Adding/constraining a slice in a group:
 * **sliceName (string 0..1)**: Name for this particular element (in a set of slices)
 * **sliceIsConstraining (boolean 0..1)**: If this slice definition constrains an inherited slice definition (or not)
 
-
 ## Approach
+
+### Syntax for Advanced Authors (full control)
 
 The `includes` constraint is used to specify that an array element should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
 
