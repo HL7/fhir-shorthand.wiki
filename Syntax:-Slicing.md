@@ -32,6 +32,51 @@ Adding/constraining a slice in a group:
 
 ### Syntax for Advanced Authors (full control)
 
+#### Starting a new slice group
+
+Advanced Syntax #1:
+```
+* component is sliced by ${type} at ${path} and ${path} and by...
+* component slices are ${ordered} and ${rules} // optional
+* component slicing description: '${description}'
+```
+Advanced Syntax #1 Example:
+```
+* component is sliced by value at code.coding.code and code.coding.system
+* component slices are ordered and open
+* component slicing description: 'Roll a d10 polyhedral die and assign slices accordingly' 
+```
+
+Advanced Syntax #2 (using escaping) Example:
+```
+* component ^discriminator[0].type = #value
+* component ^discriminator[0].path = 'code.coding.code'
+* component ^discriminator[1].type = #value
+* component ^discriminator[1].path = 'code.coding.system'
+* component ^ordered = true
+* component ^rules = #open
+* component ^description = 'Roll a d10 polyhedral die and assign slices accordingly'
+```
+
+QUESTION: Should we technically require `component[0]` or do we assume slice group starts at 0 unless otherwise indicated?
+
+// TO BE CONTINUED
+
+* component.slice[SystolicBP] 1..1
+* component.slice[DiastolicBP] 1..1
+// If we can intuit the discriminator from the slices since they both are
+// fixed to unique codes? Then you need only the slice statements...
+* component includes SystolicBP 1..1
+* component includes DiastolicBP 1..1
+
+Slice:      SystolicBP
+Slices:     Observation.component
+Definition: "The blood pressure during left ventricle contraction." 
+* code = LNC#8480-6 "Systolic blood pressure"
+* value[x] only Quantity
+* valueQuantity units = UCUM#mm[Hg] "mmHg"
+
+
 The `includes` constraint is used to specify that an array element should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
 
 The `includes` statement has several requirements:
