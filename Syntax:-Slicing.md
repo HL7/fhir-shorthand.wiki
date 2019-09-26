@@ -1,5 +1,26 @@
 ## Requirements
 
+[FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
+
+### To start a slice group
+
+#### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
+
+* **slicing (Element 0..1)**: This element is sliced - slices follow. + Rule: If there are no discriminators, there must be a definition
+  * **discriminator (Element 0..*)**: Element values that are used to distinguish the slices
+    * **type (code 1..1)**: value | exists | pattern | type | profile
+    * **path (string 1..1)**: Path to element value
+  * **description (string 0..1)**: Text description for how slicing works (or not)
+  * **ordered (boolean 0..1)**: If elements must be in same order as slices
+  * **rules (code 1..1)**: closed | open | openAtEnd
+
+### For each slice in the group
+
+#### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
+
+* **sliceName (string 0..1)**: Name for this particular element (in a set of slices)
+* **sliceIsConstraining (boolean 0..1)**: If this slice definition constrains an inherited slice definition (or not)
+
 
 ## Approach
 
