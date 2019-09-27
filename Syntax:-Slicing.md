@@ -46,10 +46,6 @@ Example:
 * component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
 ```
 
-* component contains 1..1 SystolicBP and 1..1 DiastolicBP (#value #open-at-end)
-
-
-
 _QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
 
 **Slice Group Syntax #2** uses the proposed escape syntax (`^`).  The author identifies an element from the _profiled resource_ and then traverses the _structure definition_ at that point.
@@ -120,7 +116,7 @@ Example:
 ```
 Example:
 ```
-* component includes SystolicBP 1..1 and DiastolicBP 1..1
+* component includes SystolicBP 1..1 and DiastolicBP 1..1 // alternate "contains"
 ```
 
 #### Slice Definition Syntax
