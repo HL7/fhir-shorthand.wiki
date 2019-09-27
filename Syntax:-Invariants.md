@@ -19,8 +19,14 @@
 
 ## Example
 
+
+
 ```
+* $this obeys USCoreNameInvariant
 * name obeys USCoreNameInvariant
+
+* name constrained by USCoreNameInvariant
+
 ```
 
 ```
