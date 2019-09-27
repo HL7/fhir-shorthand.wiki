@@ -4,6 +4,26 @@
 * Need a way to set all properties of CodeableConcept
 * Quantity is also a codeable type, and the coding applies implicitly to the units of measure
 
+### [FHIR R4 Datatypes Documentation](http://hl7.org/fhir/R4/datatypes.html)
+
+#### Properties of [Coding](http://hl7.org/fhir/R4/datatypes.html#Coding):
+* **system (uri 0..1)**: Identity of the terminology system
+* **version (string 0..1)**: Version of the system - if relevant
+* **code (code 0..1)**: Symbol in syntax defined by the system
+* **display (string 0..1)**: Representation defined by the system
+* **userSelected (boolean 0..1)**: If this coding was chosen directly by the user
+
+#### Properties of [CodeableConcept](http://hl7.org/fhir/R4/datatypes.html#codeableconcept):
+* **coding (Coding 0..*)**: Code defined by a terminology system
+* **text (string 0..1)**: Plain text representation of the concept
+
+#### Properties of [Quantity](http://hl7.org/fhir/R4/datatypes.html#quantity):
+* **value (decimal 0..1)**: Numerical value (with implicit precision)
+* **comparator (code 0..1)**: < | <= | >= | > - how to understand the value
+* **unit (string 0..1)**: Unit representation
+* **system (uri 0..1)**: System that defines coded unit form
+* **code (code 0..1)**: Coded form of the unit
+
 ## Approach
 
 ### code
