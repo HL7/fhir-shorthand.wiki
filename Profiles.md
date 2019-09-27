@@ -42,7 +42,7 @@ Profile:    VitalSignParent
 Parent:     Observation  // corresponds to SD baseDefinition and/or type
 Metadata:
 * title ="Parent for all vital sign profiles."
-* id = vital-sign-parent
+* id = "vital-sign-parent"
 * description = "Sets minimum expectations to record vital signs."
 * contact[0].name = "Mark Kramer"
 * contact[0].telecom[0].system = #phone
