@@ -119,6 +119,13 @@ Example:
 * component includes SystolicBP 1..1 and DiastolicBP 1..1 // alternate "contains"
 ```
 
+```
+* component contains
+  SystolicBP 1..1 and
+  DiastolicBP 1..1 and
+  SuperstolicBP 0..*
+```
+
 #### Slice Definition Syntax
 
 There are two general approaches to defining the slices themselves:
