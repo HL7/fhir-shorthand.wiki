@@ -12,9 +12,9 @@ Dot notation is used to denote nested properties. The path lists the properties 
 
 ### Resources or Profiles End Paths
 
-A resource or profile can appear in a path only as its _final component_.
+A resource or profile that is represented as a _Reference_ can appear in a path only as its _final component_.
 
-For example, if `Procedure` has a `subject`, and subject is a `Patient` has a `Gender` property, then `Procedure.subject` is a valid path, but `Procedure.subject.gender` is not, because it crosses into the Patient resource.
+For example, if `Procedure` has a `subject`, and `subject` is a `Reference` to a `Patient` which has a `gender` property, then `Procedure.subject` is a valid path, but `Procedure.subject.gender` is not, because it crosses into the Patient reference.
 
 ### Bracket Notation for Value Choices
 
@@ -31,6 +31,10 @@ Parent: Procedure
 Property: Priority 0..1
 Priority[CodeableConcept] = SCT#394849002 "High Priority" // not Value[concept]
 ```
+
+### Slice path notation
+
+See: [Slice Path Syntax](https://github.com/HL7/fhir-shorthand/wiki/Syntax:-Slicing#slice-path-syntax)
 
 
 ## Discussion
