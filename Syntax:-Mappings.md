@@ -35,7 +35,7 @@ Profile:    USCorePatientProfileMappingOptionE
 
 Mapping:  USCorePatientToArgonaut
 Source:   USCorePatientMappingOptionE
-Target:   ARGO1  
+Target:   ARGO1
 * $this -> Patient
 * extension[USCoreRaceExtension] -> "extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]"
 * extension[USCoreEthnicityExtension] -> "extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]"
