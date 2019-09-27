@@ -3,7 +3,7 @@
 * Grammar for constraining arbitrary parts of the model (elements, slices, choices, etc.)
 * Dependent on path grammar (see ....)
 
-## Overview
+## Approach
 
 All constraints have the following elements: 
 1) Begin with an asterisk followed by a space (`* `)
@@ -111,3 +111,10 @@ Extension: cqf-initiatingNonPractitionerPerson
 Parent:    http://hl7.org/fhir/StructureDefinition/cqf-initiatingPerson
 * valueReference only Person or Patient or RelatedPerson
 ```
+
+# Comments
+
+* CM: Should flags more closely follow the flags defined [here](http://hl7.org/fhir/R4/formats.html#table)? For example, should we use `S` to indicate _Must Support_ since that is how it shows up in the published tables?
+* CM: Should we introduce a syntax for declaring pattern values (which are similar to but different from fixed values)?
+* CM: The note says bracket notation *must* be used, but this is a construct that has not been fully agreed on in all cases (for example, in slicing).
+* CM: The note says that FSH supports fixing a code to a different code in a child profile, but does FHIR support this?  I'm not so sure.  We could do it in CIMPL because we flattened the whole type hierarchy *before* representing it in FHIR.  But if profile B is really based on profile A in FHIR, I'm not sure we can re-fix a code that was fixed in profile A.
