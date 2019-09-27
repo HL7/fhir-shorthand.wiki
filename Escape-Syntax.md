@@ -6,7 +6,7 @@
 
 ## Approach
 
-
+* Policy: things that can be expressed without escaping should be expressed in the core language
 
 
 ## Discussion
