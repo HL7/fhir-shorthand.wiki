@@ -10,6 +10,37 @@ Path grammar that allows you to refer to any part of a logical model, resource, 
 
 Dot notation is used to denote nested properties. The path lists the properties in order, separated by a dot (.) For example, if `Patient` has a `contactPoint` property, and `contactPoint` has a `priority` property, then the path is `Patient.contactPoint.priority`.
 
+
+### Value[x]
+
+value[x].Quantity - ugh
+valueQuantity - consistent with serialization format of FHIR
+value[Quantity]
+
+*** Preferred alternative 
+valueQuantity only imaginaryNumber or radians
+valueQuantity[imaginaryNumber] = i
+***
+
+value[Quantity] only imaginaryNumber or radians
+value[imaginaryNumber] = i
+
+onsetAge 
+onsetDate
+onsetBoolean
+
+
+
+(value as Quantity).comparator
+value[Quantity].comparator
+
+performer[Practitioner] 
+
+performer only NGO or GO
+
+performer[NGO] only USNGO
+
+
 ### References End Paths
 
 A resource or profile that is represented as a _Reference_ can appear in a path only as its _final component_.
