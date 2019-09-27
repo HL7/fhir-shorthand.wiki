@@ -36,13 +36,13 @@ Profile:    USCorePatientProfileMappingOptionE
 Mapping:  USCorePatientToArgonaut
 Source:   USCorePatientMappingOptionE
 Target:   ARGO1  
-* $root -> Patient
-* extension[USCoreRaceExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]
-* extension[USCoreEthnicityExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]
-* extension[USCoreBirthSexExtension] -> extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-birthsex]
-* identifier -> identifier
-* identifier.system -> identifier.system
-* identifier.value -> identifier.value
+* $this -> Patient
+* extension[USCoreRaceExtension] -> "extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-race]"
+* extension[USCoreEthnicityExtension] -> "extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-ethnicity]"
+* extension[USCoreBirthSexExtension] -> "extension[http://fhir.org/guides/argonaut/StructureDefinition/argo-birthsex]"
+* identifier -> "identifier"
+* identifier.system -> "identifier.system"
+* identifier.value -> "identifier.value"
 ```
 
 ## Discussion
@@ -147,12 +147,12 @@ Mapping:  USCorePatientToArgonaut
 Source:   USCorePatientMappingOptionE
 Target:   argonaut-dq-dstu2 [Argonaut-DQ-DSTU2](http://unknown.org/Argonaut-DQ-DSTU2)
 * $root -> Patient
-* extension(USCoreRaceExtension) -> Patient.extension
-* extension(USCoreEthnicityExtension) -> Patient.extension
-* extension(USCoreBirthSexExtension) -> Patient.extension
-* identifier -> Patient.identifier
-* identifier.sytem -> Patient.system
-* identifier.value -> Patient.value
+* extension(USCoreRaceExtension) -> "Patient.extension"
+* extension(USCoreEthnicityExtension) -> "Patient.extension"
+* extension(USCoreBirthSexExtension) -> "Patient.extension"
+* identifier -> "Patient.identifier"
+* identifier.sytem -> "Patient.system"
+* identifier.value -> "Patient.value"
 ```
 
 ## Discussion
