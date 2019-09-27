@@ -12,25 +12,25 @@ Dot notation is used to denote nested properties. The path lists the properties 
 
 
 ### Value[x]
-
+```
 value[x].Quantity - ugh
 valueQuantity - consistent with serialization format of FHIR
 value[Quantity]
-
-*** 
-Preferred:
-***
+```
+```
+THIS ONE!
 valueQuantity only imaginaryNumber or radians
 valueQuantity[imaginaryNumber] = i
-***
-
+```
+```
 value[Quantity] only imaginaryNumber or radians
 value[imaginaryNumber] = i
-
+```
+```
 onsetAge 
 onsetDate
 onsetBoolean
-
+```
 
 
 (value as Quantity).comparator
