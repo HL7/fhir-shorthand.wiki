@@ -24,7 +24,7 @@
 | `Description` | Provides a human-readable description of the instance, profile, or extension | string, markdown, or file name |
 | `Extension` | Declares a new extension | name |
 | `Id` | Defines an identifier | 
-| `Implements` | Declares a mix-in | name |
+| `Mixin` | Declares mix-in constraints | name |
 | `Invariant` | Declares a new invariant | name |
 | `Profile` | Declares a new profile | name |
 | `Parent` | Specifies the base profile for the profile | name |
