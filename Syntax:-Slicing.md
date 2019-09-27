@@ -41,10 +41,14 @@ Adding/constraining a slice in a group:
 ```
 Example:
 ```
-* component is sliced by pattern at code
+* component is sliced by pattern at code // and by exists at myNullableAttribute ... and by ....
 * component slices are ordered and open
 * component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
 ```
+
+* component contains 1..1 SystolicBP and 1..1 DiastolicBP (#value #open-at-end)
+
+
 
 _QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
 
@@ -183,3 +187,9 @@ _QUESTION 2: Does this construct for profiling an element within a resource have
 ## Comments
 
 > Comments and discussion here
+
+Preference:
+* Slicing will be inferred when possible according to a set of explicit rules
+  * Look for Code/Value that are fixed across everything that is included
+  * ...
+* If that doesn't apply, you have to drop into escape syntax
