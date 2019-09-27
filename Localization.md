@@ -1,9 +1,10 @@
 ## Requirements
 
 * Ability to add "outboard" translations to local languages without affecting the bulk of Shorthand definitions
-* Use existing Java or C# format
+* Use existing Java or C# format because tools exist
 * Flag or directive in a configuration file to indicate to SUSHI the desired IG language... SUSHI does the rest
 * Assume narratives are written in English unless a language keyword is present in declarations.
+* SUSHI should be able to strip and externalize all strings into a proto-localization file
 
 ## Approach
 
@@ -15,18 +16,16 @@
 This example assumes the carat (^) is the escape symbol that indicates a field in the corresponding StructureDefinition
 
 ```
-Namespace: vitals
 Language: LA  // latin
 Version: 0.5.0
 
-VitalSignParent^title = "Excepteur sint occaecat"
-VitalSignParent^description = "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+VitalSign^title = "Excepteur sint occaecat"
+VitalSign^description = "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
 BodyWeight^title = "Quam viverra orci"
 BodyWeight^description = "Quam viverra orci sagittis eu."
+BodyWeight.referenceRange.definition = "Lorem ipsum"
+
 ```
-
-
-
 
 
 ## Discussion
