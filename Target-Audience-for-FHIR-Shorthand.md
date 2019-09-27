@@ -5,4 +5,4 @@
   * Meaningful Diffs between versions of FSH files
   * Distributed development
 * People who are already using other tools to create IGs
-* Varying skills levels
+* Varying skill levels
