@@ -2,6 +2,16 @@
 
 * Add invariants at the profile and element level
 
+#### Relevant fields from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
+* **constraint (Element 0..*)**: Condition that must evaluate to true
+  * **key (id 1..1)**: Target of of 'condition' reference above
+  * **requirements (string 0..1)**: Why this constraint is necessary or appropriate
+  * **severity (code 1..1)**: error | warning
+  * **human (string 1..1)**: Human description of constraint
+  * **expression (string 0..1)**: FHIRPath expression of constraint
+  * **xpath (string 0..1)**: Xpath expression of constraint
+  * **source (canonical(StructureDefinition) 0..1)**: Reference to original source of constraint
+
 ## Approach
 
 * `obeys` constraint operator
@@ -34,3 +44,5 @@ Description: "Patient.name.given  or Patient.name.family or both SHALL be presen
 ```
 
 ...and maybe even the description/definition should be an escape rather than a keyword. Feedback, please!
+
+CM: Is it worth introducing a new keyword `obeys` that is rarely used in the FHIR community?  Should we use something closer to the actual keyword used in the SD: "constraint"?
