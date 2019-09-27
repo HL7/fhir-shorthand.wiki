@@ -17,7 +17,7 @@ Here is a summary of supported constraint operators:
 |----------|---------|---------|
 | `=` | Assign a fixed value | Any value compatible with the declared data type |
 |`from` | Bind a value set | Value set name |
-| `includes` | Slice an array element | Any type-compatible element |
+| `contains` | Slice an array element | Any type-compatible element |
 | `only` | Narrow choices for an element | List of allowed data types, separated by `or` |
 | `obeys` | Specify an invariant | The name of an invariant |
 | _none_  | Narrow cardinality | `{min}..{max}` | 
