@@ -17,7 +17,9 @@ value[x].Quantity - ugh
 valueQuantity - consistent with serialization format of FHIR
 value[Quantity]
 
-*** Preferred alternative 
+*** 
+Preferred:
+***
 valueQuantity only imaginaryNumber or radians
 valueQuantity[imaginaryNumber] = i
 ***
