@@ -3,12 +3,40 @@ Example 1:
 Instance:   EveAnyperson
 InstanceOf: http://hl7.org/fhir/us/mcode/StructureDefinition/obf-Patient
 Title:      "Eve Anyperson"
-* name[0].family = Anyperson
-* name[0].given[0] = Eve
+* name[0].family = "Anyperson"
+* name[0].given[0] = "Eve"
+* name[0].given[1] = "Steve"
 * birthDate = 1960-04-25
 * us-core-race.ombCategory.valueCoding = RACE#2106-3 "White"
 * us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
 ```
+
+Array index zero [0] is optional:
+
+```
+Instance:   EveAnyperson
+InstanceOf: http://hl7.org/fhir/us/mcode/StructureDefinition/obf-Patient
+Title:      "Eve Anyperson"
+* name.given = "Eve"
+* name.given[1] = "Steve"
+* name.family = "Anyperson"
+* birthDate = 1960-04-25
+* us-core-race.ombCategory.valueCoding = RACE#2106-3 "White"
+* us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
+```
+
+```
+Instance:   EveAnyperson
+InstanceOf: http://hl7.org/fhir/us/mcode/StructureDefinition/obf-Patient
+Title:      "Eve Anyperson"
+* name.given = "Eve", "Adam", "Steve"
+* name.family = "Anyperson"
+* birthDate = 1960-04-25
+* us-core-race.ombCategory.valueCoding = RACE#2106-3 "White"
+* us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
+```
+
+
 
 > **Note:** the "InstanceOf" keyword value can be a name of a profile rather than canonical URL, if in the same or included namespace.
 
