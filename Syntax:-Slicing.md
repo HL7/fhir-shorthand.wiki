@@ -35,13 +35,13 @@ Adding/constraining a slice in a group:
 **Slice Group Syntax #1** takes a human-readable approach. It's not possible to cover all the options in a single phrase, so they are split up into multiple statements.
 
 ```
-* component is sliced by ${type} at ${path} and ${path} and by...
+* component is sliced by ${type} at ${path} and by...
 * component slices are ${ordered} and ${rules} // optional
 * component slicing description: '${description}'
 ```
 Example:
 ```
-* component is sliced by value at code.coding.code and code.coding.system
+* component is sliced by pattern at code
 * component slices are ordered and open
 * component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
 ```
@@ -52,14 +52,18 @@ _QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise
 
 Example:
 ```
-* component[0] ^discriminator[0].type = #value
-* component[0] ^discriminator[0].path = "code.coding.code"
-* component[0] ^discriminator[1].type = #value
-* component[0] ^discriminator[1].path = "code.coding.system"
+* component[0] ^discriminator[0].type = #pattern
+* component[0] ^discriminator[0].path = "code"
 * component[0] ^ordered = true
 * component[0] ^rules = #open
 * component[0] ^description = "Roll a d10 polyhedral die and assign slices accordingly"
 ```
+
+**Slice Group Syntax #3** is a trick. There is no syntax for it. It represents the possibility that novice authors might not have to specify slice group details at all in certain circumstances. This needs to be fleshed out, but there may be cases where an algorithm can be followed to intuit the slice group details (including discriminator) based on the slices that are applied.
+
+For example, if the author does not specify any slice group criteria, but specifies two slices on `component` (`SystolicBP` and `DiastolicBP`), SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. If it cannot intuit a slice group, then an error is issued and the author must use one of the defined syntaxes.
+
+If this approach is employed, the algorithms must be documented in the specification so that implementation does not vary.
 
 ### Adding/constraining a slice in a group:
 
@@ -71,7 +75,7 @@ There has been discussion about how to represent slice paths on Zulip [here](htt
 
 ```
 * component:${sliceName} ${card}
-* component:${sliceName}/${resliceName} ${card}
+* component:${sliceName}/${resliceName} ${card} // reslice
 
 ```
 Example:
@@ -84,7 +88,7 @@ Example:
 
 ```
 * component.slice(${sliceName}) ${card}
-* component.slice(${sliceName}).slice(${resliceName}) ${card}
+* component.slice(${sliceName}).slice(${resliceName}) ${card} // reslice
 ```
 Example:
 ```
@@ -96,12 +100,23 @@ Example:
 
 ```
 * component[${sliceName}] ${card}
-* component[${sliceName})][${resliceName}] ${card}
+* component[${sliceName})][${resliceName}] ${card} // reslice
 ```
 Example:
 ```
 * component[SystolicBP] 1..1
 * component[DiastolicBP] 1..1
+```
+
+**Slice Path Syntax #4** also borrows from CIMPL and uses the `includes` keyword. This approach is likely only viable for _creating_ new slices, so would also require one of the other approaches above for identifying existing slices.
+
+```
+* component includes ${sliceName} ${card} and ${sliceName2} ${card2}
+* component[${sliceName})] includes [${resliceName}] ${card} // reslice
+```
+Example:
+```
+* component includes SystolicBP 1..1 and DiastolicBP 1..1
 ```
 
 #### Slice Definition Syntax
