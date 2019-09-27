@@ -30,109 +30,141 @@ Adding/constraining a slice in a group:
 
 ## Approach
 
-### Syntax for Advanced Authors (full control)
+### Starting a new slice group
 
-#### Starting a new slice group
+**Slice Group Syntax #1** takes a human-readable approach. It's not possible to cover all the options in a single phrase, so they are split up into multiple statements.
 
-Advanced Syntax #1:
 ```
 * component is sliced by ${type} at ${path} and ${path} and by...
 * component slices are ${ordered} and ${rules} // optional
 * component slicing description: '${description}'
 ```
-Advanced Syntax #1 Example:
+Example:
 ```
 * component is sliced by value at code.coding.code and code.coding.system
 * component slices are ordered and open
-* component slicing description: 'Roll a d10 polyhedral die and assign slices accordingly' 
+* component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
 ```
 
-Advanced Syntax #2 (using escaping) Example:
-```
-* component ^discriminator[0].type = #value
-* component ^discriminator[0].path = 'code.coding.code'
-* component ^discriminator[1].type = #value
-* component ^discriminator[1].path = 'code.coding.system'
-* component ^ordered = true
-* component ^rules = #open
-* component ^description = 'Roll a d10 polyhedral die and assign slices accordingly'
-```
+_QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
 
-QUESTION: Should we technically require `component[0]` or do we assume slice group starts at 0 unless otherwise indicated?
-
-// TO BE CONTINUED
-
-* component.slice[SystolicBP] 1..1
-* component.slice[DiastolicBP] 1..1
-// If we can intuit the discriminator from the slices since they both are
-// fixed to unique codes? Then you need only the slice statements...
-* component includes SystolicBP 1..1
-* component includes DiastolicBP 1..1
-
-Slice:      SystolicBP
-Slices:     Observation.component
-Definition: "The blood pressure during left ventricle contraction." 
-* code = LNC#8480-6 "Systolic blood pressure"
-* value[x] only Quantity
-* valueQuantity units = UCUM#mm[Hg] "mmHg"
-
-
-The `includes` constraint is used to specify that an array element should contain a certain class or classes. FHIR refers to this as [**slicing**](https://www.hl7.org/fhir/profiling.html#slicing). In FHIR Shorthand, [slicing](#slicing) is accomplished by declaring that an array `includes` certain types of components.
-
-The `includes` statement has several requirements:
-* The classes included in the array must conform to the data type of the array. For example:
-  * If the array is `Identifier 0..*`, the classes included in the array must inherit from `Identifier`.
-  * If the array is a backbone element, the included classes must fit the pattern of the backbone element
-* Cardinality of each inclusion must be specified, and must fit the cardinality of the array. For example, if the array `Property` has a finite maximum cardinality, you cannot include an `Element` with cardinality 0..*.
-* The keyword `includes` is repeated for each item the array should contain.
-* The `includes` constraint does not apply to `Element Value`.
-
-Here is an example, using TumorSize observation
-
-```
-* component.value[x] only Quantity
-* component.slice[0] =  TumorLength 1..1
-* component.slice[1] =  TumorWidth 0..1
-* component.slice[2] =  TumorDepth 0..1
-```
-requires the following slice definitions:
-
-```
-Slice:  TumorLength
-Slices: TumorSize.component
-* code = LNC# " " // CodeableConcept
-* 
-
-
-
+**Slice Group Syntax #2** uses the proposed escape syntax (`^`).  The author identifies an element from the _profiled resource_ and then traverses the _structure definition_ at that point.
 
 Example:
 ```
-Profile:    BloodPressure
-Parent:     VitalSign
-Definition: "Records blood pressure measurements."
-* code = LNC#85354-9 "Blood pressure panel with all children optional"
-* value 0..0
-* method from BloodPressureMethodVS (extensible)
-* bodySite from http://example.com/VS/bp-body-location (extensible)
-* PreconditionCode from CardiopulmonaryPreconditionVS (extensible)
+* component[0] ^discriminator[0].type = #value
+* component[0] ^discriminator[0].path = "code.coding.code"
+* component[0] ^discriminator[1].type = #value
+* component[0] ^discriminator[1].path = "code.coding.system"
+* component[0] ^ordered = true
+* component[0] ^rules = #open
+* component[0] ^description = "Roll a d10 polyhedral die and assign slices accordingly"
+```
 
-* component discriminates by value at code.coding.code and code.coding.system
-* component.slice[SystolicBP] 1..1
-* component.slice[DiastolicBP] 1..1
-// If we can intuit the discriminator from the slices since they both are
-// fixed to unique codes? Then you need only the slice statements...
-* component includes SystolicBP 1..1
-* component includes DiastolicBP 1..1
+### Adding/constraining a slice in a group:
+
+#### Slice Path Syntax
+
+There has been discussion about how to represent slice paths on Zulip [here](https://chat.fhir.org/#narrow/stream/179280-fhir.2Finfrastructure-wg/topic/FHIR.20Shorthand/near/176221264). The potential approaches are listed below.  In all cases, the slice is identified by its `sliceName`.  The slice path can be used to *create* a new slice (in which case, a cardinality must be provided) or to select an existing slice by its name.
+
+**Slice Path Syntax #1** follows the convention established for identifying slices in element `id`s (defined [here](http://hl7.org/fhir/R4/elementdefinition.html#id)). This separates the element name and slice name using a `:` and reslices using `/`.
+
+```
+* component:${sliceName} ${card}
+* component:${sliceName}/${resliceName} ${card}
+
+```
+Example:
+```
+* component:SystolicBP 1..1
+* component:DiastolicBP 1..1
+```
+
+**Slice Path Syntax #2** is inspired by the FHIRPath slice function: `slice(structure : string, name : string) : collection` (defined [here](http://hl7.org/fhir/R4/fhirpath.html#variables)).  It's not exactly the same, however, as the `structure` variable doesn't make sense in this context.
+
+```
+* component.slice(${sliceName}) ${card}
+* component.slice(${sliceName}).slice(${resliceName}) ${card}
+```
+Example:
+```
+* component.slice(SystolicBP) 1..1
+* component.slice(DiastolicBP) 1..1
+```
+
+**Slice Path Syntax #3** borrows from CIMPL and treats selecting a slice like selecting any choice in CIMPL. It uses `[` `]` to select the slice. If this construct is also used for selecting other choices (like the type in a `value[x]`), we need to ensure that no ambiguity can be introduced.
+
+```
+* component[${sliceName}] ${card}
+* component[${sliceName})][${resliceName}] ${card}
+```
+Example:
+```
+* component[SystolicBP] 1..1
+* component[DiastolicBP] 1..1
+```
+
+#### Slice Definition Syntax
+
+There are two general approaches to defining the slices themselves:
+1. Define the slice details inline in the profile
+2. Define the slice details in a separate Slice entity
+
+For the purpose of these examples, we will use Slice Path Syntax #1 because providing examples with all slice path syntaxes seems unnecessary.
+
+**Slice Definition Syntax #1** defines the slice details inline in the profile.  This allows the details to be seen in the context of the whole profile but lacks the reusability of separately defined Slice entities.
+
+```
+* component:${sliceName} ${card}
+* component:${sliceName}.${subpath} ${constraint}
+```
+Example:
+```
+* component:SystolicBP 1..1
+* component:SystolicBP.code = LNC#8480-6 "Systolic blood pressure"
+* component:SystolicBP.value[x] only Quantity
+* component:SystolicBP.valueQuantity units = UCUM#mm[Hg] "mmHg"
+* component:DiastolicBP 1..1
+* component:DiastolicBP.code = LNC#8462-4 "Diastolic blood pressure"
+* component:DiastolicBP.value[x] only Quantity
+* component:DiastolicBP.valueQuantity units = UCUM#mm[Hg] "mmHg"
+```
+
+**Slice Definition Syntax #2** defines the slice details as a separate Slice entity.  This allows slices to be re-used in other contexts as long as the path matches and the discriminator is compatible.
+
+```
+* component:${sliceName} ${card}
+
+// Slice entity separate from the profile
+Slice:      ${sliceName}
+Slices:     ${fullPath} // needed to validate constraints
+Definition: "${definition}"
+* ${subpath} ${constraint}
+```
+Example:
+```
+* component:SystolicBP 1..1
+* component:DiastolicBP 1..1
 
 Slice:      SystolicBP
 Slices:     Observation.component
-Definition: "The blood pressure during left ventricle contraction." 
+Definition: "The blood pressure during left ventricle contraction."
 * code = LNC#8480-6 "Systolic blood pressure"
+* value[x] only Quantity
+* valueQuantity units = UCUM#mm[Hg] "mmHg"
+
+Slice:      DiastolicBP
+Slices:     Observation.component
+Definition: "The blood pressure when the heart rests between beats."
+* code = LNC#8462-4 "Diastolic blood pressure"
 * value[x] only Quantity
 * valueQuantity units = UCUM#mm[Hg] "mmHg"
 ```
 
+_QUESTION 1: Can this approach be used to constrain existing slices or must syntax #1 be used in that case?_
+
+_QUESTION 2: Does this construct for profiling an element within a resource have to be restricted to slices? Might it be generalized to `Element` in which case it can be used for other purposes as well?_
+
 ## Comments
 
-> Comments and discussion here 
+> Comments and discussion here
