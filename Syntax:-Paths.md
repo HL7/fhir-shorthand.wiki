@@ -10,7 +10,7 @@ Path grammar that allows you to refer to any part of a logical model, resource, 
 
 Dot notation is used to denote nested properties. The path lists the properties in order, separated by a dot (.) For example, if `Patient` has a `contactPoint` property, and `contactPoint` has a `priority` property, then the path is `Patient.contactPoint.priority`.
 
-### Resources or Profiles End Paths
+### References End Paths
 
 A resource or profile that is represented as a _Reference_ can appear in a path only as its _final component_.
 
