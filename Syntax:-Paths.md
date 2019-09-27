@@ -23,13 +23,9 @@ An element can offer a choice of data types. Bracket notation is used to refer t
 Example:
 
 ```
-Element: Priority
-Type: integer or CodeableConcept
-
 Profile: TransferProcedure
 Parent: Procedure
-Property: Priority 0..1
-Priority[CodeableConcept] = SCT#394849002 "High Priority" // not Value[concept]
+priority[CodeableConcept] = SCT#394849002 "High Priority" // not Value[concept]
 ```
 
 ### Slice path notation
