@@ -104,7 +104,7 @@ Example:
 ```
 Example:
 ```
-* component[SystolicBP] 1..1
+* component[SystolicBP] 1..1   // if you misspell a name when trying to reference a slide, you end up creating a new slice
 * component[DiastolicBP] 1..1
 ```
 
