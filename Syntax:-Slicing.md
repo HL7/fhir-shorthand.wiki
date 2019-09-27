@@ -35,9 +35,9 @@ Adding/constraining a slice in a group:
 **Slice Group Syntax #1** takes a human-readable approach. It's not possible to cover all the options in a single phrase, so they are split up into multiple statements.
 
 ```
-* component is sliced by ${type} at ${path} and by...
-* component slices are ${ordered} and ${rules} // optional
-* component slicing description: '${description}'
+* component is sliced by {type} at {path} and by...
+* component slices are {ordered} and {rules} // optional
+* component slicing description: '{description}'
 ```
 Example:
 ```
@@ -74,8 +74,8 @@ There has been discussion about how to represent slice paths on Zulip [here](htt
 **Slice Path Syntax #1** follows the convention established for identifying slices in element `id`s (defined [here](http://hl7.org/fhir/R4/elementdefinition.html#id)). This separates the element name and slice name using a `:` and reslices using `/`.
 
 ```
-* component:${sliceName} ${card}
-* component:${sliceName}/${resliceName} ${card} // reslice
+* component:{sliceName} {card}
+* component:{sliceName}/{resliceName} {card} // reslice
 
 ```
 Example:
@@ -87,8 +87,8 @@ Example:
 **Slice Path Syntax #2** is inspired by the FHIRPath slice function: `slice(structure : string, name : string) : collection` (defined [here](http://hl7.org/fhir/R4/fhirpath.html#variables)).  It's not exactly the same, however, as the `structure` variable doesn't make sense in this context.
 
 ```
-* component.slice(${sliceName}) ${card}
-* component.slice(${sliceName}).slice(${resliceName}) ${card} // reslice
+* component.slice({sliceName}) {card}
+* component.slice({sliceName}).slice({resliceName}) {card} // reslice
 ```
 Example:
 ```
@@ -99,8 +99,8 @@ Example:
 **Slice Path Syntax #3** borrows from CIMPL and treats selecting a slice like selecting any choice in CIMPL. It uses `[` `]` to select the slice. If this construct is also used for selecting other choices (like the type in a `value[x]`), we need to ensure that no ambiguity can be introduced.
 
 ```
-* component[${sliceName}] ${card}
-* component[${sliceName})][${resliceName}] ${card} // reslice
+* component[{sliceName}] {card}
+* component[{sliceName})][{resliceName}] {card} // reslice
 ```
 Example:
 ```
@@ -111,8 +111,8 @@ Example:
 **Slice Path Syntax #4** also borrows from CIMPL and uses the `includes` keyword. This approach is likely only viable for _creating_ new slices, so would also require one of the other approaches above for identifying existing slices.
 
 ```
-* component includes ${sliceName} ${card} and ${sliceName2} ${card2}
-* component[${sliceName})] includes [${resliceName}] ${card} // reslice
+* component includes {sliceName} {card} and {sliceName2} {card2}
+* component[{sliceName})] includes [{resliceName}] {card} // reslice
 ```
 Example:
 ```
@@ -130,8 +130,8 @@ For the purpose of these examples, we will use Slice Path Syntax #1 because prov
 **Slice Definition Syntax #1** defines the slice details inline in the profile.  This allows the details to be seen in the context of the whole profile but lacks the reusability of separately defined Slice entities.
 
 ```
-* component:${sliceName} ${card}
-* component:${sliceName}.${subpath} ${constraint}
+* component:{sliceName} {card}
+* component:{sliceName}.{subpath} {constraint}
 ```
 Example:
 ```
@@ -148,13 +148,13 @@ Example:
 **Slice Definition Syntax #2** defines the slice details as a separate Slice entity.  This allows slices to be re-used in other contexts as long as the path matches and the discriminator is compatible.
 
 ```
-* component:${sliceName} ${card}
+* component:{sliceName} {card}
 
 // Slice entity separate from the profile
-Slice:      ${sliceName}
-Slices:     ${fullPath} // needed to validate constraints
-Definition: "${definition}"
-* ${subpath} ${constraint}
+Slice:      {sliceName}
+Slices:     {fullPath} // needed to validate constraints
+Definition: "{definition}"
+* {subpath} {constraint}
 ```
 Example:
 ```
