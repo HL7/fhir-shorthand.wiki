@@ -16,7 +16,7 @@ FHIR allows authors to:
 #### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
 
 Starting a new slice group:
-* **slicing (Element 0..1)**: This element is sliced - slices follow. + Rule: If there are no discriminators, there must be a definition
+* **slicing (Element 0..1)**: This element is sliced - slices follow. + Rule: If there are no discriminators, there must be a definition [sic] (ed: description)
   * **discriminator (Element 0..*)**: Element values that are used to distinguish the slices
     * **type (code 1..1)**: value | exists | pattern | type | profile
     * **path (string 1..1)**: Path to element value
