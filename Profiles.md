@@ -49,14 +49,25 @@ Metadata:
 * contact[0].telecom[0].value = "555-555-5555"
 * contact[0].telecom[1].system = #pager
 * contact[0].telecom[1].value = "555-666-7777"
-Constraints:
+Rules:
 * value[x] only Quantity
 * category 1..1
 * category = #vital-signs
 * hasMember 0..0
-Extensions:
-* PreconditionCode 0..*  // Add extension with + sign
+* referenceRange.extension[http://us/core/race] 0..1  
+// or * referenceRange.extension contains http://hl7.org/fhir/us/core/race 0..1
+// "slicing" style
+* extension contains preconditionCode 0..*
+* extension[preconditionCode] from preconditionVS (required)
 
+
+Extension:  PreconditionCode
+Metadata:
+* description = "A code representing a precondition."
+* title = "Precondition Code"
+* id = "precondition-code"
+Rules:
+* value[x] only CodeableConcept
 
 ```
 
