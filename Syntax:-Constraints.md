@@ -48,6 +48,8 @@ The following flags are available:
 
 ### Fixed Value Constraint
 
+[FHIR R4 Fixed[x] Documentation](http://hl7.org/fhir/R4/elementdefinition-definitions.html#ElementDefinition.fixed_x_)
+
 The `=` operator fixes an `Element`'s value to a specific concept, boolean, string, integer, decimal, or URL. The fixed value must be consistent with the defined data type, and is always a primitive.
 
 | To do this... | Example |
@@ -66,11 +68,21 @@ The `=` operator fixes an `Element`'s value to a specific concept, boolean, stri
 
 ### Value Set Binding `from` Constraint
 
+[FHIR R4 Binding Documentation](http://hl7.org/fhir/R4/profiling.html#binding)
+
+Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
+* **binding (Element 0..1)**: ValueSet details if this is coded
+  * **strength (code 1..1)**: required | extensible | preferred | example
+  * **description (string 0..1)**: Human explanation of the value set
+  * **valueSet (canonical(ValueSet) 0..1)**: Source of value set
+
 Binding is the process of associating an `Element` with a set of possible values.
 
 Binding uses the keyword `from`. The object of a binding must be an `Element` whose `Value` is `concept`. The value set that is being bound can be a value set defined in a FHIR Shorthand Value Set file, or a canonical URL external to FHIR Shorthand.
 
-FHIR Shorthand uses the [binding strengths defined in FHIR](https://www.hl7.org/fhir/valueset-binding-strength.html), namely:
+[FHIR R4 Binding Strength Documentation](http://hl7.org/fhir/R4/terminologies.html#strength)
+
+FHIR Shorthand uses the binding strengths defined in FHIR, namely:
 <!-- note to reviewers - context = FHIR, reserved words are bolded not ticked -->
 
 * **required** (strongest) indicates that the code must come from the specified value set.
@@ -85,6 +97,8 @@ The following rules apply to binding in FHIR Shorthand:
 * Constraining may leave the binding strength the same and change the value set instead. However, certain changes permitted in FHIR Shorthand may violate [FHIR profiling principles](http://hl7.org/fhir/R4/profiling.html#binding-strength). In particular, FHIR will permit a `required` value set to be replaced by another `required` value set only if the codes in the new value set are a subset of the codes in the original value set. For `extensible` bindings, the new value set can contain codes not in the existing value set, but additional codes _should not_ have the same meaning as existing codes in the base value set.
 
 The syntax for binding is different depending on whether the binding is in an `Element` or another class (`Abstract`, `Entry`, or `Group`).
+
+_QUESTION: Should we directly support the popular [maxValueSet](http://hl7.org/fhir/R4/extension-elementdefinition-maxvalueset.html) and/or [minValueSet](http://hl7.org/fhir/R4/extension-elementdefinition-minvalueset.html) extensions?
 
 ### The Slicing `includes` Constraint
 
@@ -114,6 +128,7 @@ Parent:    http://hl7.org/fhir/StructureDefinition/cqf-initiatingPerson
 
 # Comments
 
+* CM: Some of these already have dedicated syntax pages while others do not. I think we should consider breaking them all out into their own pages to make them easier to find and follow.
 * CM: Should flags more closely follow the flags defined [here](http://hl7.org/fhir/R4/formats.html#table)? For example, should we use `S` to indicate _Must Support_ since that is how it shows up in the published tables?
 * CM: Should we introduce a syntax for declaring pattern values (which are similar to but different from fixed values)?
 * CM: The note says bracket notation *must* be used, but this is a construct that has not been fully agreed on in all cases (for example, in slicing).
