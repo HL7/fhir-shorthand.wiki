@@ -52,6 +52,7 @@ Metadata:
 Rules:
 * value[x] only Quantity
 * category 1..1
+* device MS
 * category = #vital-signs
 * hasMember 0..0
 * referenceRange.extension[http://us/core/race] 0..1  
@@ -59,6 +60,8 @@ Rules:
 // "slicing" style
 * extension contains preconditionCode 0..*
 * extension[preconditionCode] from preconditionVS (required)
+* extension[preconditionCode] MS
+* extension[preconditionCode].value[CodeableConcept] MS
 
 
 Extension:  PreconditionCode
