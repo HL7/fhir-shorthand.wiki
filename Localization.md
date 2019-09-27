@@ -5,6 +5,7 @@
 * Flag or directive in a configuration file to indicate to SUSHI the desired IG language... SUSHI does the rest
 * Assume narratives are written in English unless a language keyword is present in declarations.
 * SUSHI should be able to strip and externalize all strings into a proto-localization file
+* Issue warning from SUSHI if the path in the localization file doesn't exist
 
 ## Approach
 
