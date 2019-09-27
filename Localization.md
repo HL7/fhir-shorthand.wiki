@@ -1,7 +1,7 @@
 ## Requirements
 
 * Ability to add "outboard" translations to local languages without affecting the bulk of Shorthand definitions
-* One file per language per namespace containing all localizations
+* Use existing Java or C# format
 * Flag or directive in a configuration file to indicate to SUSHI the desired IG language... SUSHI does the rest
 * Assume narratives are written in English unless a language keyword is present in declarations.
 
