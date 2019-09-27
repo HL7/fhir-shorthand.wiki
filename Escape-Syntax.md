@@ -7,6 +7,7 @@
 ## Approach
 
 * Policy: things that can be expressed without escaping should be expressed in the core language
+* When common patterns of "need to escape!" emerge then think about moving to core language
 
 
 ## Discussion
