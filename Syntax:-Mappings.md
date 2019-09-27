@@ -2,6 +2,20 @@
 * Specify mappings to other representations and standards, following current FHIR mapping semantics
 * For readability, separate mappings from other definitions
 
+#### Relevant properties from [StructureDefinition](http://hl7.org/fhir/R4/structuredefinition.html):
+* **mapping (BackboneElement 0..*)**: External specification that the content is mapped to
+  * **identity (id 1..1)**: Internal id when this mapping is used
+  * **uri (uri 0..1)**: Identifies what this mapping refers to
+  * **name (string 0..1)**: Names what this mapping refers to
+  * **comment (string 0..1)**: Versions, Issues, Scope limitations, etc.
+
+#### Relevant properties from [ElementDefinition]():
+* **mapping (Element 0..*)**: Map element to another set of definitions
+  * **identity (id 1..1)**: Reference to mapping declaration
+  * **language (code 0..1)**: Computable language of mapping
+  * **map (string 1..1)**: Details of the mapping
+  * **comment (string 0..1)**: Comments about the mapping or its use
+
 ## Approach
 
 
