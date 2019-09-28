@@ -1,8 +1,10 @@
 ## Requirements
 
 FSH needs to serve two different audiences in regard to slicing:
-* Novice and typical profile authors
+* Novice profile authors (and experienced profile authors doing "routine" slicing)
 * Advanced profile authors who need full control over all aspects of slicing
+
+### [FHIR R4 Slicing Baseline](http://hl7.org/fhir/R4/profiling.html#slicing)
 
 FHIR allows authors to:
 1. Define new slice groups and slices (our primary use case)
@@ -10,9 +12,8 @@ FHIR allows authors to:
 3. Add new discriminators to inherited slice groups
 4. Add new slices to inherited slice groups
 5. Reslice (i.e., slices in slices)
-### [FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
 
-#### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
+Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
 
 Starting a new slice group:
 * **slicing (Element 0..1)**: This element is sliced - slices follow. + Rule: If there are no discriminators, there must be a definition [sic] (ed: description)
@@ -36,25 +37,21 @@ Adding/constraining a slice in a group:
 * Escape syntax is available for advanced profile authors who need full control over all aspects of slicing
 
 
-### Starting a new slice group
+### Automagical Slicing
 
-**Slice Group Syntax #1** takes a human-readable approach. It's not possible to cover all the options in a single phrase, so they are split up into multiple statements.
+* Slicing will be inferred when possible according to a set of explicit rules
+  * First preference is a for fixed value that is differentiates the slices 
+  * Second choice is fixed pattern 
+* If a discriminator cannot be inferred, then an error is issued and the author must use escape syntax.
 
-```
-* component is sliced by {type} at {path} and by...
-* component slices are {ordered} and {rules} // optional
-* component slicing description: '{description}'
-```
-Example:
-```
-* component is sliced by pattern at code // and by exists at myNullableAttribute ... and by ....
-* component slices are ordered and open
-* component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
-```
+For example, if the author specifies two slices on `component, `SystolicBP` and `DiastolicBP`, SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. 
 
-_QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
+If this approach is employed, the algorithms must be documented in the specification so that implementation does not vary.
 
-**Slice Group Syntax #2** uses the proposed escape syntax (`^`).  The author identifies an element from the _profiled resource_ and then traverses the _structure definition_ at that point.
+
+### Explicit Slicing (Escape Syntax) 
+
+This approach uses the proposed escape syntax (`^`).  The author identifies an element from the _profiled resource_ and then traverses the _structure definition_ at that point.
 
 Example:
 ```
@@ -64,12 +61,6 @@ Example:
 * component[0] ^rules = #open
 * component[0] ^description = "Roll a d10 polyhedral die and assign slices accordingly"
 ```
-
-**Slice Group Syntax #3** is a trick. There is no syntax for it. It represents the possibility that novice authors might not have to specify slice group details at all in certain circumstances. This needs to be fleshed out, but there may be cases where an algorithm can be followed to intuit the slice group details (including discriminator) based on the slices that are applied.
-
-For example, if the author does not specify any slice group criteria, but specifies two slices on `component` (`SystolicBP` and `DiastolicBP`), SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. If it cannot intuit a slice group, then an error is issued and the author must use one of the defined syntaxes.
-
-If this approach is employed, the algorithms must be documented in the specification so that implementation does not vary.
 
 ### Adding/constraining a slice in a group:
 
@@ -197,8 +188,22 @@ _QUESTION 2: Does this construct for profiling an element within a resource have
 
 > Comments and discussion here
 
-Preference:
-* Slicing will be inferred when possible according to a set of explicit rules
-  * Look for Code/Value that are fixed across everything that is included
-  * ...
-* If that doesn't apply, you have to drop into escape syntax
+
+### Proposed syntax for FSH, if special slicing syntax is needed
+
+It's not possible to cover all the options in a single phrase, so they are split up into multiple statements.
+
+```
+* component is sliced by {type} at {path} and by...
+* component slices are {ordered} and {rules} // optional
+* component slicing description: '{description}'
+```
+Example:
+```
+* component is sliced by pattern at code // and by exists at myNullableAttribute ... and by ....
+* component slices are ordered and open
+* component slicing description: "Roll a d10 polyhedral die and assign slices accordingly"
+```
+
+_QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
+
