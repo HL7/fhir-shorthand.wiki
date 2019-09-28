@@ -4,9 +4,9 @@ FSH needs to serve two different audiences in regard to slicing:
 * Novice profile authors (and experienced profile authors doing "routine" slicing)
 * Advanced profile authors who need full control over all aspects of slicing
 
-### [FHIR R4 Slicing Baseline](http://hl7.org/fhir/R4/profiling.html#slicing)
+### FHIR Capabilities
 
-FHIR allows authors to:
+[FHIR R4 slicing](http://hl7.org/fhir/R4/profiling.html#slicing) allows authors to:
 1. Define new slice groups and slices (our primary use case)
 2. Constrain slices in inherited slice groups (secondary use case -- see paths and constraints)
 3. Add new discriminators to inherited slice groups
@@ -166,7 +166,7 @@ Example:
 _QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
 
 
-##PARKING LOT -- Leftover from design discussions
+## PARKING LOT -- Leftover from design discussions
 
 #### Slice Path Syntax
 
