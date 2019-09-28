@@ -7,7 +7,7 @@
 ## Approach
 
 * Instance specifications are introduced using the `Instance` and `InstanceOf` keywords. 
-* The value of the "InstanceOf" can be a _name_ of a profile defined in FSH, or a canonical URL if defined externally.
+* The value of the `InstanceOf` can be the name of a profile defined in FSH, or a canonical URL if defined externally.
 
 
 Example 1:
