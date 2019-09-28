@@ -2,7 +2,7 @@
 
 * Ability to load SDs produced by SUSHI
 * Ability to load SDs produced by other tools
-* Not ability to load arbitrary SDs
+* Ability to load arbitrary SDs using escape syntax
 
 ## Approach
 
