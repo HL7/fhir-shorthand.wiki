@@ -44,7 +44,7 @@ Adding/constraining a slice in a group:
   * Second choice is fixed pattern 
 * If a discriminator cannot be inferred, then an error is issued and the author must use escape syntax.
 
-For example, if the author specifies two slices on `component, `SystolicBP` and `DiastolicBP`, SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. 
+For example, if the author specifies two slices on **Observation.component**, `SystolicBP` and `DiastolicBP`, SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. 
 
 If this approach is employed, the algorithms must be documented in the specification so that implementation does not vary.
 
