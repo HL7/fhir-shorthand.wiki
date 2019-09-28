@@ -31,13 +31,13 @@ Adding/constraining a slice in a group:
 
 ## Approach
 
-* FSH will provide "automagical" GINSU slicing for novice profile authors
+* FSH will provide automagical "Ginzu" slicing for novice profile authors
   * SUSHI will determine the best discriminator, given a set of slices
   * SUSHI will return an error or warning message if no discriminator can be determined
 * Escape syntax is available for advanced profile authors who need full control over all aspects of slicing
 
 
-### "Ginsu"(TM) Automagical Slicing
+### "Ginzu" Slicing
 
 * Slicing will be inferred when possible according to a set of explicit rules
   * First preference is a for fixed value that is differentiates the slices 
