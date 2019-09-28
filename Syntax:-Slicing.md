@@ -37,7 +37,7 @@ Adding/constraining a slice in a group:
 * Escape syntax is available for advanced profile authors who need full control over all aspects of slicing
 
 
-### "Ginzu" Slicing
+### "GINZU" Slicing
 
 * Slicing will be inferred when possible according to a set of explicit rules
   * First preference is a for fixed value that is differentiates the slices 
@@ -62,50 +62,9 @@ Example:
 * component[0] ^description = "Roll a d10 polyhedral die and assign slices accordingly"
 ```
 
-### Adding/constraining a slice in a group:
+## Specifying Slices
 
-#### Slice Path Syntax
-
-There has been discussion about how to represent slice paths on Zulip [here](https://chat.fhir.org/#narrow/stream/179280-fhir.2Finfrastructure-wg/topic/FHIR.20Shorthand/near/176221264). The potential approaches are listed below.  In all cases, the slice is identified by its `sliceName`.  The slice path can be used to *create* a new slice (in which case, a cardinality must be provided) or to select an existing slice by its name.
-
-**Slice Path Syntax #1** follows the convention established for identifying slices in element `id`s (defined [here](http://hl7.org/fhir/R4/elementdefinition.html#id)). This separates the element name and slice name using a `:` and reslices using `/`.
-
-```
-* component:{sliceName} {card}
-* component:{sliceName}/{resliceName} {card} // reslice
-
-```
-Example:
-```
-* component:SystolicBP 1..1
-* component:DiastolicBP 1..1
-```
-
-**Slice Path Syntax #2** is inspired by the FHIRPath slice function: `slice(structure : string, name : string) : collection` (defined [here](http://hl7.org/fhir/R4/fhirpath.html#variables)).  It's not exactly the same, however, as the `structure` variable doesn't make sense in this context.
-
-```
-* component.slice({sliceName}) {card}
-* component.slice({sliceName}).slice({resliceName}) {card} // reslice
-```
-Example:
-```
-* component.slice(SystolicBP) 1..1
-* component.slice(DiastolicBP) 1..1
-```
-
-**Slice Path Syntax #3** borrows from CIMPL and treats selecting a slice like selecting any choice in CIMPL. It uses `[` `]` to select the slice. If this construct is also used for selecting other choices (like the type in a `value[x]`), we need to ensure that no ambiguity can be introduced.
-
-```
-* component[{sliceName}] {card}
-* component[{sliceName})][{resliceName}] {card} // reslice
-```
-Example:
-```
-* component[SystolicBP] 1..1   // if you misspell a name when trying to reference a slide, you end up creating a new slice
-* component[DiastolicBP] 1..1
-```
-
-**Slice Path Syntax #4** also borrows from CIMPL and uses the `includes` keyword. This approach is likely only viable for _creating_ new slices, so would also require one of the other approaches above for identifying existing slices.
+Slicing is specified using the `contains` keywork. This approach is used only for _creating_ new slices.
 
 ```
 * component includes {sliceName} {card} and {sliceName2} {card2}
@@ -207,3 +166,46 @@ Example:
 
 _QUESTION: Is it OK to assume that the slice group starts at 0 (unless otherwise indicated) or should we require the author to identify it as `component[0]`?_
 
+
+##PARKING LOT -- Leftover from design discussions
+
+#### Slice Path Syntax
+
+There has been discussion about how to represent slice paths on Zulip [here](https://chat.fhir.org/#narrow/stream/179280-fhir.2Finfrastructure-wg/topic/FHIR.20Shorthand/near/176221264). The potential approaches are listed below.  In all cases, the slice is identified by its `sliceName`.  The slice path can be used to *create* a new slice (in which case, a cardinality must be provided) or to select an existing slice by its name.
+
+**Slice Path Syntax #1** follows the convention established for identifying slices in element `id`s (defined [here](http://hl7.org/fhir/R4/elementdefinition.html#id)). This separates the element name and slice name using a `:` and reslices using `/`.
+
+```
+* component:{sliceName} {card}
+* component:{sliceName}/{resliceName} {card} // reslice
+
+```
+Example:
+```
+* component:SystolicBP 1..1
+* component:DiastolicBP 1..1
+```
+
+**Slice Path Syntax #2** is inspired by the FHIRPath slice function: `slice(structure : string, name : string) : collection` (defined [here](http://hl7.org/fhir/R4/fhirpath.html#variables)).  It's not exactly the same, however, as the `structure` variable doesn't make sense in this context.
+
+```
+* component.slice({sliceName}) {card}
+* component.slice({sliceName}).slice({resliceName}) {card} // reslice
+```
+Example:
+```
+* component.slice(SystolicBP) 1..1
+* component.slice(DiastolicBP) 1..1
+```
+
+**Slice Path Syntax #3** borrows from CIMPL and treats selecting a slice like selecting any choice in CIMPL. It uses `[` `]` to select the slice. If this construct is also used for selecting other choices (like the type in a `value[x]`), we need to ensure that no ambiguity can be introduced.
+
+```
+* component[{sliceName}] {card}
+* component[{sliceName})][{resliceName}] {card} // reslice
+```
+Example:
+```
+* component[SystolicBP] 1..1   // if you misspell a name when trying to reference a slide, you end up creating a new slice
+* component[DiastolicBP] 1..1
+```
