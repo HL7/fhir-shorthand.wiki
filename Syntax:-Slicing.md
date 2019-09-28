@@ -5,10 +5,10 @@ FSH needs to serve two different audiences in regard to slicing:
 2. Novice profile authors: desire a user-friendly (semi-automatic) slicing solution
 
 FHIR allows authors to:
-1. Define new slice groups and slices (likely our primary use case)
-2. Add new discriminators to inherited slice groups
-3. Add new slices to inherited slice groups
-4. Constrain slices in inherited slice groups
+1. Define new slice groups and slices (our primary use case)
+2. Constrain slices in inherited slice groups (secondary use case -- see paths and constraints)
+3. Add new discriminators to inherited slice groups
+4. Add new slices to inherited slice groups
 5. Reslice (i.e., slices in slices)
 
 ### [FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
