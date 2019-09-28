@@ -37,7 +37,7 @@ Adding/constraining a slice in a group:
 * Escape syntax is available for advanced profile authors who need full control over all aspects of slicing
 
 
-### "GINZU" Slicing
+### Ginzu Slicing
 
 * Slicing will be inferred when possible according to a set of explicit rules
   * First preference is a for fixed value that is differentiates the slices 
@@ -46,7 +46,7 @@ Adding/constraining a slice in a group:
 
 For example, if the author specifies two slices on **Observation.component**, `SystolicBP` and `DiastolicBP`, SUSHI can determine that each of those uses a `pattern[x]` on the `code` and that the patterns are unique.  It can then intuit that the discriminator should slice by `pattern` at `code`. 
 
-If this approach is employed, the algorithms must be documented in the specification so that implementation does not vary.
+The Ginzu algorithm must be documented in the specification so that implementation does not vary.
 
 
 ### Explicit Slicing (Escape Syntax) 
@@ -64,33 +64,37 @@ Example:
 
 ## Specifying Slices
 
-Slicing is specified using the `contains` keywork. This approach is used only for _creating_ new slices.
+Slices are specified using the `contains` keyword. This approach is used only for creating new slices.
 
 ```
-* component includes {sliceName} {card} and {sliceName2} {card2}
-* component[{sliceName})] includes [{resliceName}] {card} // reslice
+* {array} contains {sliceName} {card} and {sliceName2} {card2}
+```
+
+Reslicing could be use a similar syntax:
+```
+* {array}[{sliceName})] contains [{resliceName}] {card} // reslice
 ```
 Example:
 ```
-* component includes SystolicBP 1..1 and DiastolicBP 1..1 // alternate "contains"
+* component contains SystolicBP 1..1 and DiastolicBP 1..1 // alternate "contains"
 ```
-
-```
-* component contains
+Because FSH is white-space invariant, this can be written so the slices appear one-per-line for readability:
+``` 
+component contains
   SystolicBP 1..1 and
-  DiastolicBP 1..1 and
-  SuperstolicBP 0..*
+  DiastolicBP 1..1
 ```
 
-#### Slice Definition Syntax
+## Slice Definition Syntax
 
 There are two general approaches to defining the slices themselves:
 1. Define the slice details inline in the profile
 2. Define the slice details in a separate Slice entity
 
-For the purpose of these examples, we will use Slice Path Syntax #1 because providing examples with all slice path syntaxes seems unnecessary.
 
-**Slice Definition Syntax #1** defines the slice details inline in the profile.  This allows the details to be seen in the context of the whole profile but lacks the reusability of separately defined Slice entities.
+### Inline Definition of Slices
+
+This approach allows the details to be seen in the context of the whole profile but lacks the reusability of separately defined Slice entities.
 
 ```
 * component:{sliceName} {card}
@@ -98,7 +102,7 @@ For the purpose of these examples, we will use Slice Path Syntax #1 because prov
 ```
 Example:
 ```
-* component:SystolicBP 1..1
+* component[SystolicBP] 1..1
 * component:SystolicBP.code = LNC#8480-6 "Systolic blood pressure"
 * component:SystolicBP.value[x] only Quantity
 * component:SystolicBP.valueQuantity units = UCUM#mm[Hg] "mmHg"
