@@ -12,6 +12,6 @@
 
 * Support FHIR logical models in FSH
 * Support linking or derivation of implementation models to logical models
-* Build exporters, a la CIMPL
+* Build a variety of exporters into understandable stakeholder-friendly formats
 
 ## Comments
