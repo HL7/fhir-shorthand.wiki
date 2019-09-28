@@ -80,7 +80,7 @@ Example:
 ```
 Because FSH is white-space invariant, this can be written so the slices appear one-per-line for readability:
 ``` 
-component contains
+* component contains
   SystolicBP 1..1 and
   DiastolicBP 1..1
 ```
@@ -96,38 +96,34 @@ There are two general approaches to defining the slices themselves:
 
 This approach allows the details to be seen in the context of the whole profile but lacks the reusability of separately defined Slice entities.
 
+The syntax for inline definition of slices is:
+
 ```
-* component:{sliceName} {card}
 * component:{sliceName}.{subpath} {constraint}
 ```
 Example:
 ```
-* component[SystolicBP] 1..1
-* component:SystolicBP.code = LNC#8480-6 "Systolic blood pressure"
-* component:SystolicBP.value[x] only Quantity
-* component:SystolicBP.valueQuantity units = UCUM#mm[Hg] "mmHg"
-* component:DiastolicBP 1..1
-* component:DiastolicBP.code = LNC#8462-4 "Diastolic blood pressure"
-* component:DiastolicBP.value[x] only Quantity
-* component:DiastolicBP.valueQuantity units = UCUM#mm[Hg] "mmHg"
+* component contains SystolicBP 1..1 and DiastolicBP 1..1
+* component[SystolicBP].code = LNC#8480-6 "Systolic blood pressure"
+* component[SystolicBP].value[x] only Quantity
+* component[SystolicBP].valueQuantity units = UCUM#mm[Hg] "mmHg"
+* component[DiastolicBP].code = LNC#8462-4 "Diastolic blood pressure"
+* component[DiastolicBP].value[x] only Quantity
+* component[DiastolicBP].valueQuantity units = UCUM#mm[Hg] "mmHg"
 ```
 
-**Slice Definition Syntax #2** defines the slice details as a separate Slice entity.  This allows slices to be re-used in other contexts as long as the path matches and the discriminator is compatible.
+### Separate for Slice Definition
+
+This option allows slices to be re-used in other contexts. The syntax is:
 
 ```
-* component:{sliceName} {card}
-
-// Slice entity separate from the profile
 Slice:      {sliceName}
 Slices:     {fullPath} // needed to validate constraints
 Definition: "{definition}"
 * {subpath} {constraint}
 ```
-Example:
+Example (slices declared in the BloodPressure profile as above):
 ```
-* component:SystolicBP 1..1
-* component:DiastolicBP 1..1
-
 Slice:      SystolicBP
 Slices:     Observation.component
 Definition: "The blood pressure during left ventricle contraction."
@@ -143,14 +139,13 @@ Definition: "The blood pressure when the heart rests between beats."
 * valueQuantity units = UCUM#mm[Hg] "mmHg"
 ```
 
-_QUESTION 1: Can this approach be used to constrain existing slices or must syntax #1 be used in that case?_
-
-_QUESTION 2: Does this construct for profiling an element within a resource have to be restricted to slices? Might it be generalized to `Element` in which case it can be used for other purposes as well?_
-
-## Comments
+## Discussion
 
 > Comments and discussion here
 
+* QUESTION 1: Can this approach be used to constrain existing slices or must syntax #1 be used in that case?_
+
+* QUESTION 2: Does this construct for profiling an element within a resource have to be restricted to slices? Might it be generalized to `Element` in which case it can be used for other purposes as well?_
 
 ### Proposed syntax for FSH, if special slicing syntax is needed
 
