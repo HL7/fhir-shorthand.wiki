@@ -2,9 +2,11 @@
 
 * The Configuration file provides a place for parameters and directives to SUSHI that define an IG
 * Should list profiles, extensions, value sets, examples, search parameters, and operations that are to be included in an IG produced by SUSHI
-* Must include a language that the IG will be rendered in
+* Should list dependencies to other IGs that are parents and/or mixins for profiles in the current IG
+* Should include a target language that the IG will be rendered in
+  * Consider generating multi-lingual structure definitions using the standard language extension on string.
 * Includes a target FHIR version (not sure -- perhaps the version at the .fsh file level?)
-* IG Configuration should contain the identifiers of the IG: 
+* IG Configuration should contain the following IG identifiers: 
 
 | Name | Type | Purpose|
 |-------|--------|--------|
