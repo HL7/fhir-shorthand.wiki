@@ -1,8 +1,8 @@
 ## Requirements
 
 FSH needs to serve two different audiences in regard to slicing:
-1. Advanced profile authors: may need full control over all aspects of slicing
-2. Novice profile authors: desire a user-friendly (semi-automatic) slicing solution
+* Novice and typical profile authors
+* Advanced profile authors who need full control over all aspects of slicing
 
 FHIR allows authors to:
 1. Define new slice groups and slices (our primary use case)
@@ -10,7 +10,6 @@ FHIR allows authors to:
 3. Add new discriminators to inherited slice groups
 4. Add new slices to inherited slice groups
 5. Reslice (i.e., slices in slices)
-
 ### [FHIR R4 Slicing Documentation](http://hl7.org/fhir/R4/profiling.html#slicing)
 
 #### Relevant properties from [ElementDefinition](http://hl7.org/fhir/R4/elementdefinition.html#ElementDefinition):
@@ -28,7 +27,14 @@ Adding/constraining a slice in a group:
 * **sliceName (string 0..1)**: Name for this particular element (in a set of slices)
 * **sliceIsConstraining (boolean 0..1)**: If this slice definition constrains an inherited slice definition (or not)
 
+
 ## Approach
+
+* FSH will provide "automagical" slicing for novice profile authors
+  * SUSHI will determine the best discriminator, given a set of slices
+  * SUSHI will return an error or warning message if no discriminator can be determined
+* Escape syntax is available for advanced profile authors who need full control over all aspects of slicing
+
 
 ### Starting a new slice group
 
