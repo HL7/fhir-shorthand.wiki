@@ -24,7 +24,7 @@ The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or 
 | `Code` | Shorthand term, phrase, example, or command | `Alias: LNC = http://loinc.org` |
 | Curly braces inside a code block | Indicates an item that should be substituted | `Value only {xyz datatype}`|
 | _Italics_ | A file name (also used for general emphasis in text) | _myfile.fsh_ |
-| _Italics with **bold** highlight_ | Indicates a substring in the file name that should be substituted | _ig-**myigname**-config.json_ |
+| _Italics with curly braces_ | Indicates a substring in the file name that should be substituted | _ig-{myigname}-config.json_ |
 
 ## Desiderata
 
