@@ -2,6 +2,7 @@
 
 * Not everything in one big repository
 * Ability to build on profiles defined in other IGs
+* Ability to specify specific versions of external profiles or packages
 
 
 ## Approach
