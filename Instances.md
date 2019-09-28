@@ -1,3 +1,15 @@
+## Requirements
+
+* Be able to create instances for examples
+* Examples should inherit structures and values from their StructureDefinition (i.e. fixed codes, extensions)
+* Search parameters and operation definitions are instances, too... Consider if these should be handled the same way ("Instance" keyword), or have separate "Example" "SearchParameter" and "OperationDefinition" keywords)
+
+## Approach
+
+* Instance specifications are introduced using the `Instance` and `InstanceOf` keywords. 
+* The value of the "InstanceOf" can be a _name_ of a profile defined in FSH, or a canonical URL if defined externally.
+
+
 Example 1:
   ```
 Instance:   EveAnyperson
@@ -36,9 +48,6 @@ Title:      "Eve Anyperson"
 * us-core-ethnicity.ombCategory.valueCoding = RACE#21865 "Non Hispanic or Latino"
 ```
 
-
-
-> **Note:** the "InstanceOf" keyword value can be a name of a profile rather than canonical URL, if in the same or included namespace.
 
 Example 2: Showing assignment operator within a named slice
   ```
