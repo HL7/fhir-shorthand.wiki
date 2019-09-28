@@ -76,7 +76,7 @@ Reslicing could be use a similar syntax:
 ```
 Example:
 ```
-* component contains SystolicBP 1..1 and DiastolicBP 1..1 // alternate "contains"
+* component contains SystolicBP 1..1 and DiastolicBP 1..1
 ```
 Because FSH is white-space invariant, this can be written so the slices appear one-per-line for readability:
 ``` 
