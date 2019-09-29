@@ -6,9 +6,18 @@
 
 ## Approach
 
-Very similar to CIMPL, replacing some keywords: 
-*nGroup -> Backbone
-* Value -> Type (makes it more clear that this is a data type declaration)
+* Keywords:
+  * `Resource` to introduce the resource
+  * `Parent` to declare inheritance
+  * `Metadata` to declare metadata appearing the StructureDefinition
+  * `Property` to declare an element or backbone element
+    * Cardinality and flags are declared on the same line (0..1 ?! SU)
+  * Elements and BackboneElements are declared separately:
+    * `Element` declares a simple element
+    * `Type` to declare the data type of the element
+    * `Backbone` to declare a "group" element
+* References are implicit
+
 
 ## Example
 
@@ -16,7 +25,7 @@ Very similar to CIMPL, replacing some keywords:
 Resource: Condition
 Parent: DomainResource
 Description: "Detailed information about conditions, problems or diagnoses."
-* $this obeys con-3, con-4, con-5
+* obeys con-3, con-4, con-5
 Property: identifier 0..* SU 
 Property: clinicalStatus 0..1 ?! SU
 * clinicalStatus from http://hl7.org/fhir/ValueSet/condition-clinical (required)
