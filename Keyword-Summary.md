@@ -61,3 +61,4 @@ XPath:      "f:given or f:family"
 ## Discussion
 
 * CM: What role do namespaces play here? Might they just be confusing? How do they related to FHIR _packages_?  I'm not sure if we should introduce a new construct like "namespace".
+* MK -- I agree on namespace. Let's cut it unless a compelling need emerges
