@@ -5,30 +5,25 @@
 
 ### FHIR Element Definition
 
-Divide into two camps, those that SUSHI will determine for the user, and the set that the user must/can explicitly specify.
-
-SUSHI will determine:
-* path
-* representation
-* sliceName, slicing
-
-User must or can define:
-* parent (base) (how to fill in min/max cardinality?)
-* label (Name for element to display with or prompt for element)
-* short (Concise definition for space-constrained presentation)
-* code (meaning codes in terminologies)
-* definition (Full formal definition as narrative text)
-* comment (Comments about the use of this element)
-* requirements (Why this element has been created)
-* alias (other names)
-* contentReference (Uri Reference to definition of content for the element)
-
-When applied as a property:
-* cardinality
-* default value (?)
-* min value 
-* max value
-
+* Extension root element:
+  * Cardinality
+  * Short, Definition, Comments
+  * IsModifier
+  * MustSupport (is used on invocation of the extension)
+  * Conditions & Constraints. These SHOULD never be on url/value[x]
+  * Mappings. these SHALL never be on url/value[x]
+* Extension.url:
+  * Cardinality = 1...1 (fixed)
+  * value = canonical URL (fixed)
+  * Extension.value[x]:
+  * Type
+  * Cardinality for Simple extensions (not nested): 1..1. Use 0..0 if nested. Note that the actual extension cardinality is defined by the root element
+  * Binding
+  * MaxLength, DefaultValue, Pattern, Example, MinValue, MaxValue
+* Extension.extension:
+  * Cardinality for Complex extensions (nested): 0..*, though at least one nested extension must be present. Use 0..0 if a simple (non-nested extension)
+  * .extension is automatically sliced by url
+  * nested extensions can be defined in-line (as children elements of Extension.extension), or by reference (using .type.profile)
 
 ## Approach
 
