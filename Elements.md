@@ -34,7 +34,7 @@ When applied as a property:
 
 ## Examples
 
-
+```
 Element: identifier
 Description: "External Ids for this condition"
 Definition: "Business identifiers assigned to this condition by the performer or other systems which remain constant as the resource is updated and propagates from server to server."
