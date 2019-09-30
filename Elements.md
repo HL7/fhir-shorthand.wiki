@@ -5,6 +5,8 @@
 
 ### FHIR Element Definition
 
+From: http://hl7.org/fhir/R4/defining-extensions.html#ed
+
 * Extension root element:
   * Cardinality
   * Short, Definition, Comments
