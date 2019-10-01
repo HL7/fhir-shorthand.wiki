@@ -22,4 +22,5 @@ The configuration file could be JSON, YAML, or have a special shorthand.
 
 ## Discussion
 
-> Comments here
+* CM: The FHIR `package.json` file already supports most of this, so I'd prefer we use that rather than inventing another config. See: [FHIR NPM Package Spec](https://wiki.hl7.org/index.php?title=FHIR_NPM_Package_Spec#Format) and [NPM Package.json](https://docs.npmjs.com/files/package.json).
+* CM: Regarding "list profiles, extensions, value sets, examples, search parameters, and operations that are to be included in an IG produced by SUSHI", I think we need a default mode that if nothing is listed, it automatically includes all FSH files in the directory structure (however that is defined).
