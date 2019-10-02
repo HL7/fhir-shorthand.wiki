@@ -8,6 +8,10 @@ FHIR Shorthand (FSH) is a specially-designed language for defining the content o
 
 SUSHI ("SUSHI Unshortens Short Hand Inputs") is a command-line interpreter/compiler for FHIR Shorthand.
 
+_Trawler_ is the importer that converts StructureDefinitions to FSH.
+
+_Ginzu_ is the "smart slicing" methodology used in FSH.
+
 ## Purpose
 
 This document describes the components and syntax of FHIR Shorthand, and how to produce an IG using SUSHI.
