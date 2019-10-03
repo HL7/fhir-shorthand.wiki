@@ -18,7 +18,7 @@ This document describes the components and syntax of FHIR Shorthand, and how to 
 
 ## Intended Audience
 
-The FHIR Shorthand Language Reference is targeted to developers of FHIR IGs, or involved with reviewing models expressed in FHIR Shorthand.
+The FHIR Shorthand is targeted to developers of FHIR IGs, or involved with creating or reviewing models expressed in FHIR Shorthand. FSH should support both novice, intermediate, and power users
 
 ## Document Conventions
 
