@@ -38,7 +38,7 @@ The FHIR Shorthand is targeted to developers of FHIR IGs, or involved with creat
     1. Although the tools provide a friendlier interface, the user must still understand many SD details.
     2. The tools are not particularly agile when it comes to refactoring. Cross-cutting revisions happen all the time in non-trivial profiling projects.
     3. Source code control system (SCCS) features such as differentials and merging changes are not well supported. Excel files cannot be effectively diff’ed, and the other tools can be managed in SCCS only as SDs.
-4.	It can be difficult make sense of the Profile pages in IGs (see this example from the September 2019 ballot)[http://hl7.org/fhir/us/breast-radiology/2019Sep/StructureDefinition-breastrad-BreastRadiologyDocument.html]. FSH compiles to SD, but FSH itself is clearer and more compact and could represent the snapshot and differential. 
+4.	It can be difficult make sense of the Profile pages in IGs [see this example from the September 2019 ballot](http://hl7.org/fhir/us/breast-radiology/2019Sep/StructureDefinition-breastrad-BreastRadiologyDocument.html). FSH compiles to SD, but FSH itself is clearer and more compact and could represent the snapshot and differential. 
 5.	Many years of experience has proven that creating and maintaining complex software projects is best approached with textual languages. As a DSL designed for the job of profiling, FSH is concise, understandable, and aligned to user intentions. 
 6.	FSH is ideal for SCCS, with meaningful differentials, support for merging and conflict resolution, and refactoring through global search/replace operations. These features allow FSH to scale in ways that visual editors and spreadsheets cannot.
 
