@@ -52,7 +52,7 @@ The FHIR Shorthand is targeted to developers of FHIR IGs, or involved with creat
 * Provides meaningful differentials in SCCS
 * Enables merging at the statement/line-level in SCCS
 * Supports distributed development under SCCS
-* Any text editor can be used to modify an FSH file, but editing environments can provide text colorization, look-ahead syntax, go-to-definition, etc.
+* Any text editor can be used to modify an FSH file, but editing environments such as VS Code and Notepad++ can provide text colorization, look-ahead syntax, go-to-definition, etc.
 
 
 
