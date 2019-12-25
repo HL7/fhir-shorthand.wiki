@@ -1,6 +1,6 @@
 Welcome to the fhir-shorthand wiki!
 
-**The wiki contains design proposals and discussions and is NOT up to date. If you are looking for FHIR Shorthand documentation, [go here](http://build.fhir.org/ig/HL7/fhir-shorthand/).**
+**NOTE: This wiki contains design proposals and discussions from the early days of FHIR Shorthand and is NOT kept up to date. If you are looking for up-to-date FHIR Shorthand documentation, [go here](http://build.fhir.org/ig/HL7/fhir-shorthand/).**
 
 ## Overview
 
