@@ -1,6 +1,8 @@
+# WORK IN PROGRESS -- CURRENTLY INCOMPLETE AND INCONSISTENT
+
 # Overview
 
-Sometimes FHIR _Short_hand is anything but _short_. In FHIR Shorthand STU1, paths must always be specified fully, often resulting in repeated portions of paths.  As a simple example, consider this profile on Patient:
+Sometimes FHIR Shorthand is anything but _short_. In FHIR Shorthand STU1, paths must always be specified fully, often resulting in repeated portions of paths.  As a simple example, consider this profile on Patient:
 
 ```
 Profile: MyNamedPatient
@@ -13,37 +15,24 @@ Parent: Patient
 * name.period.end 1..1
 ```
 
-Note that all of the child paths of `name` repeat the `name.` prefix, and all of the child paths of `name.period` repeat the `name.period.` prefix. _Context paths_ allow a rule to define its path in the context of a previously declared path, meaning it will prepend that previous path to its own path.
+Note that all of the child paths of `name` repeat the `name.` prefix, and all of the child paths of `name.period` repeat the `name.period.` prefix. _Indent blocks_ allow rules to define paths using indentation to represent path structure. An indented rule's path is defined in the context of its _parent_ rule's path (where "parent rule" is defined as the most recently appearing rule with a lesser indent level).
 
-Rules indicate that their path is defined in the context of a previous path by using an additional `*`.  For example, a rule starting with `**` indicates that its path is defined in the context of the path from the most recent single-`*` rule. Similarly, a rule starting with `***` indicates that its path is defined in the context of the path from the most recent `**` rule. Using this approach, the example above becomes:
-
-```
-Profile: MyNamedPatient
-Parent: Patient
-* name 1..*
-** given 1..*
-** family 1..1
-** period 1..1
-*** start 1..1
-*** end 1..1
-```
-
-Since FSH is (mostly) whitespace insensitive, authors may choose to accentuate the nesting by using additional spaces between the `*` symbols. For example:
+Like YAML, only spaces are allowed (no tabs) and the number of spaces used is up to the author (although 2 spaces are recommended). _(NOTE: This is up for discussion; should FSH require 2 spaces and or single-tabs?)_ Using this approach, the previous definition becomes:
 
 ```
 Profile: MyNamedPatient
 Parent: Patient
 * name 1..*
-* * given 1..*
-* * family 1..1
-* * period 1..1
-* * * start 1..1
-* * * end 1..1
+  * given 1..*
+  * family 1..1
+  * period 1..1
+    * start 1..1
+    * end 1..1
 ```
 
-Context paths can be used in Profiles, Extensions, Instances, and RuleSets (used in Profiles, Extensions, and Instances). Approaches to using context paths in ValueSets and CodeSystems has not yet been defined, but we hope to introduce a similar capability for these FSH items in the near future.
+This gives FSH rules the appearance of a bulleted markdown list, and as previously implied, also aligns more closely with YAML. Indentation level is only counted on lines for which the first non-space character is a `*`. This allows authors to wrap long rules over multiple lines without affecting rule paths and structure.
 
-_NOTE: The number of `*`s must increment serially. It is an error to have a rule with `*` followed by a rule with `***`, as the meaning of `***` is unclear._
+Indent blocks can be used in Profiles, Extensions, Instances, and RuleSets (as long as they are used in Profiles, Extensions, and Instances). Approaches to using indent blocks in ValueSets and CodeSystems has not yet been defined, but we hope to introduce a similar capability for these FSH items in the near future.
 
 # Instance Example 
 
@@ -63,39 +52,42 @@ The previous example was fairly simple and contrived. The following example is i
 // ...
 ```
 
-This is how that same set of rules would look with _context paths_ applied.  Note that this example also makes use of _context rules_. Context rules are FSH rules that contain only a path with no other directives or keywords. They exist only to provide a context for subsequent rules.
+This is how that same set of rules would look with _indent blocks_.  Note that this example also makes use of _path rules_. Path rules are FSH rules that contain only a path with no other directives or keywords. They exist only to provide the path structure for subsequent rules.
 
 ```
-* rest
-** rest.resource
-*** type = #Organization
-*** supportedProfile = "http://hl7.org.nz/healthalliance/HpiOrganization"
-*** documentation = "Organization query"
-*** interaction[0]
-**** code = #read
-**** documentation = "Used to retrieve an Organization resource by Id."
-*** interaction[1]
-**** code = #search-type
-**** documentation = ""
-*** searchParam[0]
-**** name = "active"
-**** type = #token
-**** documentation = "Will only return active organizations"
+* rest.resource
+  * type = #Organization
+  * supportedProfile = "http://hl7.org.nz/healthalliance/HpiOrganization"
+  * documentation = "Organization query"
+  * interaction[0]
+    * code = #read
+    * documentation = "Used to retrieve an Organization resource by Id."
+  * interaction[1]
+    * code = #search-type
+    * documentation = ""
+  * searchParam[0]
+    * name = "active"
+    * type = #token
+    * documentation = "Will only return active organizations"
 // ...
 ```
 
-# Context Paths and Soft Indexing
+# Indent Blocks and Soft Indexing
 
-Context paths can be combined with soft indexing.  When soft indexing is used in context paths, the path that is prepended is prepended with its evaluated index (i.e., any `[+]` or `[=]` in the implied path is converted to a numeric index before being prepended to the current path). This means that using a context path can never increment its parent path. Consider the following table of paths from a Questionnaire as an example:
+Indent blocks can be combined with soft indexing. When a "parent" rule contains a soft index, the indented rules below it are in the context of the actual path the soft index represents. In other words, indented rules never increment the index of a parent rule's path. Consider the following table of paths from a Questionnaire as an example:
 
-| Context Path  | Full Path                   | Evaluated Path              |
-| ------------- | --------------------------- | --------------------------- |
-| `* item[+]`   | `* item[+]`                 | `* item[0]`                 |
-| `** item[+]`  | `* item[0].item[+]`         | `* item[0].item[0]`         |
-| `** item[+]`  | `* item[0].item[+]`         | `* item[0].item[1]`         |
-| `*** item[+]` | `* item[0].item[1].item[+]` | `* item[0].item[1].item[0]` |
-| `* item[+]`   | `* item[+]`                 | `* item[1]`                 |
-| `** item[+]`  | `* item[1].item[+]`         | `* item[1].item[0]`         |
+| Path w/ Indent Blocks | Full Path                   | Actual Path                 |
+| --------------------- | --------------------------- | --------------------------- |
+| `* item[+]`           | `* item[+]`                 | `* item[0]`                 |
+| `  * item[+]`         | `* item[0].item[+]`         | `* item[0].item[0]`         |
+| `  * item[+]`         | `* item[0].item[+]`         | `* item[0].item[1]`         |
+| `    * item[+]`       | `* item[0].item[1].item[+]` | `* item[0].item[1].item[0]` |
+| `* item[+]`           | `* item[+]`                 | `* item[1]`                 |
+| `  * item[+]`         | `* item[1].item[+]`         | `* item[1].item[0]`         |
+
+
+# CONTINUE EDITS HERE
+
 
 # Context Paths and RuleSets / Insert Rules
 
