@@ -76,14 +76,16 @@ This is how that same set of rules would look with _indent blocks_.  Note that t
 
 Indent blocks can be combined with soft indexing. When a "parent" rule contains a soft index, the indented rules below it are in the context of the actual path the soft index represents. In other words, indented rules never increment the index of a parent rule's path. Consider the following table of paths from a Questionnaire as an example:
 
-| Path w/ Indent Blocks | Full Path                   | Actual Path                 |
-| --------------------- | --------------------------- | --------------------------- |
-| `* item[+]`           | `* item[+]`                 | `* item[0]`                 |
-| `  * item[+]`         | `* item[0].item[+]`         | `* item[0].item[0]`         |
-| `  * item[+]`         | `* item[0].item[+]`         | `* item[0].item[1]`         |
-| `    * item[+]`       | `* item[0].item[1].item[+]` | `* item[0].item[1].item[0]` |
-| `* item[+]`           | `* item[+]`                 | `* item[1]`                 |
-| `  * item[+]`         | `* item[1].item[+]`         | `* item[1].item[0]`         |
+```
+Indented Path     Actual Path
+---------------   ---------------------------
+* item[+]         * item[0]
+  * item[+]       * item[0].item[0]
+  * item[+]       * item[0].item[1]
+    * item[+]     * item[0].item[1].item[0]
+* item[+]         * item[1]
+  * item[+]       * item[1].item[0]
+```
 
 # Indent Blocks and RuleSets / Insert Rules
 
@@ -117,76 +119,56 @@ To allow for more natural authoring, FSH STU2 will also allow Questionnaires to 
 
 _NOTE: In order to keep things simple, the first rule in a RuleSet must be left-justified. RuleSets cannot start with an indent block._
 
+# Indent Blocks and Caret Rules
 
-
-# EDITS NEEDED AFTER THIS POINT
-
-
-
-# Context Paths and Caret Rules
-
-Context paths always refer to the previous element path and never refer to caret (`^`) paths.  For example:
+Indent blocks always refer to the previous element path and never refer to caret (`^`) paths.  For example:
 ```
 * name ^short = "The patient's name"
-** given ^short = "The patient's first name"
+  * given ^short = "The patient's first name"
 ```
-The `**` in the second rule refers to the path `name`, _not_ the path `name ^short`. This allows authors to more easily define multiple caret rules at the same path.  For example:
+The second rule is in the context of the parent rule path `name`, _not_ `name ^short`. This provides a consistent approach across all rules and provides the behavior that is more commonly needed.
+
+# Ambiguous or Nonsensical Indents
+
+There are some cases where an indent does not make sense -- primarily when the preceding rule has no element path.  For example:
 
 ```
-* name ^short = "The patient's name"
-** ^definition = "The phrase by which the patient is known to friends and family, often assigned at or near birth."
+* ^status = #draft
+  * code = #foo
 ```
+and
+```
+* obeys ele-1
+  * code = #foo
+```
+
+Since the intent is ambiguous, these uses are considered invalid and will result in errors.
 
 # Open Questions
 
-## Should we allow additional keywords in context rules?
+## Should we allow variable number of spaces and/or tabs?
 
-In past discussions, some authors have suggested using keywords like `with` or key symbols like `:`, for example:
+YAML does not prescribe the number of spaces authors must use, but it disallows use of the tab character. Should FSH enforce consistency by requiring two-space rules, or should it be more flexible?
+
+## How are pathless caret rules, pathless obeys rules, and dot-path rules interpreted when RuleSets are applied to a path?
+
+In FSH STU1:
+* caret rules with no path apply to properties at the top-level of the `StructureDefinition` (e.g., `* ^status = #draft`)
+* pathless obeys rules apply to the _root element_ (e.g., `* obeys foo-1`)
+* dot path (`.`) rules refer to the _root element_ (e.g., `* . ^short = "My Extension")`
+
+These types of rules can also appear in RuleSet definitions. If we allow RuleSets to be inserted in the context of specific paths, then we must determine how these rules should be interpreted in the context of that insertion.  For example:
 ```
-* with rest
-** with rest.resource
-*** type = #Organization
-```
-or
-```
-* rest:
-** rest.resource:
-*** type = #Organization
+RuleSet: MyRuleSet
+* obeys foo-1
+* ^mapping.identity = "my-mapping"
+* . ^short = "Short Description"
+
+Profile: MyProfile
+Parent: Observation
+* code insert MyRuleSet
 ```
 
-## Should we allow `**` rules to do things without establishing a new child path?
-
-Insert rules and caret rules do not require authors to introduce a sub-path in the rule itself. Should we allow this for other rules? For example:
-```
-* code 1..1
-** = LOINC#1234-5
-```
-There are two concerns to consider here: (1) Does it negatively impact human-readability? (2) Does it negatively impact language parsing? We would need to experiment, but I do suspect that making the path token optional in these rules could result in some difficulty parsing the grammar. One way we could mitigate this is by redefining the `.` path to mean "the current context". Then the above would be written as:
-```
-* code 1..1
-** . = LOINC#1234-5
-```
-This, however, would imply that when we use context paths with insert or caret rules, perhaps the `.` should also be used...
-
-## Ambiguous Context Paths
-
-There are a few cases where the meaning of a context path is ambiguous.  For example:
-```
-* ^status = #draft
-** short = "Short description"
-```
-To what does the `**` refer? Should it result in an error?
-
-This becomes more confusing when other prior rules are in the mix:
-```
-* code from MyValueSet (preferred)
-* ^status = #draft
-** short = "Short description"
-```
-Since `* ^status` has _no path_, does the `**` refer to the most recent valid path (e.g., `code`)?
-
-And of course, this is also ambiguous:
-```
-* code and value[x] MS
-** short = "Short description"
-```
+* Does the `foo-1` constraint apply to the StructureDefinition's root element or `code` element?
+* Is `"my-mapping"` assigned to `StructureDefinition.mapping.identity` or the `code` element's `ElementDefinition.mapping.identity`?
+* Is `"Short Description"` assigned to the `short` on the root element or the `code` element?
