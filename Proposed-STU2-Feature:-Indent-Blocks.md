@@ -1,5 +1,3 @@
-# WORK IN PROGRESS -- CURRENTLY INCOMPLETE AND INCONSISTENT
-
 # Overview
 
 Sometimes FHIR Shorthand is anything but _short_. In FHIR Shorthand STU1, paths must always be specified fully, often resulting in repeated portions of paths.  As a simple example, consider this profile on Patient:
