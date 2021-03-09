@@ -72,6 +72,41 @@ This is how that same set of rules would look with _indent blocks_.  Note that t
 // ...
 ```
 
+# Code Systems
+
+The current `CodeSystem` grammar is quite limited. It does not allow authors to easily define sub-properties of concepts (e.g., `concept.designation`) or define hierarchical code structures (e.g., `concept.concept`).  Indent blocks provide a natural approach to accessing these definitions in FSH.  In a `CodeSystem` definition, an indented block of rules takes on the context of the parent rule's concept.
+
+The following is an incomplete example based on the [US Core Race & Ethnicity - CDC](http://www.hl7.org/fhir/us/core/CodeSystem-cdcrec.html) CodeSystem:
+```
+CodeSystem: RaceAndEthnicityCDC
+* ^property.code = #abstract
+* ^property.description = "True if an element is considered 'abstract'"
+* ^property.type = #boolean
+* #1000-9 "Race" "Race, Note that this is an abstract 'grouping' concept and not for use as a real concept"
+  * ^property.code = #abstract
+  * ^property.valueBoolean = true
+  * #1002-5 "American Indian or Alaska Native" "American Indian or Alaska Native"
+    * #1004-1 "American Indian" "American Indian"
+    * #1735-0 "Alaska Native" "Alaska Native"
+  * #2028-9 "Asian" "Asian"
+    * #2029-7 "Asian Indian" "Asian Indian"
+    * #2030-5 "Bangladeshi" "Bandgladeshi"
+* #2133-7 "Ethnicity" "Ethnicity Note that this is an abstract 'grouping' concept and not for use as a real concept"
+  * ^property.code = #abstract
+  * ^property.valueBoolean = true
+  * #2135-2 "Hispanic or Latino" "Hispanic or Latino"
+    * #2137-8 "Spaniard" "Spaniard"
+    * #2148-5 "Mexican" "Mexican"
+  * #2186-5 "Not Hispanic or Latino" """
+      Note that this term remains in the table for completeness, even though within HL7, the notion of 
+      "not otherwise coded" term is deprecated.
+      """
+```
+
+In the above example, the `^property.code` caret rule following the `#1000-9` concept rule is set on the `#1000-9` concept definition since it is in an indent block. The same approach could be used to set the `designation` (although US Core does not use `designation`).  In addition, since the `#1002-5` concept rule is also in the indent block, it is defined as a child concept of `#1000-9`.
+
+This approach is relatively intuitive and allows much more complex `CodeSystem` definitions without needing to resort to the `Instance` syntax.
+
 # Indent Blocks and Soft Indexing
 
 Indent blocks can be combined with soft indexing. When a "parent" rule contains a soft index, the indented rules below it are in the context of the actual path the soft index represents. In other words, indented rules never increment the index of a parent rule's path. Consider the following table of paths from a Questionnaire as an example:
