@@ -85,13 +85,9 @@ Indent blocks can be combined with soft indexing. When a "parent" rule contains 
 | `* item[+]`           | `* item[+]`                 | `* item[1]`                 |
 | `  * item[+]`         | `* item[1].item[+]`         | `* item[1].item[0]`         |
 
+# Indent Blocks and RuleSets / Insert Rules
 
-# CONTINUE EDITS HERE
-
-
-# Context Paths and RuleSets / Insert Rules
-
-When RuleSets are inserted in a rule that starts with `**`, all rules in the RuleSet are evaluated in that context. This allows RuleSets to be applied in nested paths. For example, consider this RuleSet that could be used with a Questionnaire (inspired by the [OpenHIE Care Reporting IG's ExampleQuestionnaire](https://github.com/openhie/case-reporting/blob/master/input/fsh/ExampleQuestionnaire.fsh):
+When RuleSets are inserted within an indent block, all rules in the RuleSet are evaluated in the context of the parent rule's path. This means that RuleSets can now be applied to nested paths. For example, consider this RuleSet that could be used with a Questionnaire (inspired by the [OpenHIE Care Reporting IG's ExampleQuestionnaire](https://github.com/openhie/case-reporting/blob/master/input/fsh/ExampleQuestionnaire.fsh):
 
 ```
 RuleSet: Question(linkId, text, type, repeats)
@@ -104,22 +100,28 @@ RuleSet: Question(linkId, text, type, repeats)
 This RuleSet is intended to be applied on an `item` path, as all of its rules are relative to an `item` in a Questionnaire. Since it is written in terms of `item`, we can apply it to any path as long as that path references an `item`.  For example:
 ```
 * item[+]
-** insert Question(title, HIV Case Report, display, false)
-** item[+]
-*** insert Question(unique_arv_number, Patient ARV identification number, string, false)
-** item[+]
-*** insert Question(personal_info, Patient Personal information, group, false)
+  * insert Question(title, HIV Case Report, display, false)
+  * item[+]
+    * insert Question(unique_arv_number, Patient ARV identification number, string, false)
+  * item[+]
+    * insert Question(personal_info, Patient Personal information, group, false)
 ```
-In this example, the first question is applied to `item[0]`, the second to `item[0].item[0]`, and the third to `item[0].item[1]`.  It's important to note that when evaluating what path to prefix when we see `**`, we look at the previous `*` path in the current definition. We do _not_ consider any rules _within the inserted RuleSet itself_. We believe this is the behavior most authors would expect.
+In this example, the first question is applied to `item[0]`, the second to `item[0].item[0]`, and the third to `item[0].item[1]`.  It's important to note that the applicable parent rule path is the most recent one seen in _this definition_. Rules in the applied RuleSet are never consider "parent rules" for rules outside of the RuleSet. We believe this is the behavior most authors would expect.
 
-To allow for more natural authoring, FSH STU2 will also allow Questionnaires to be inserted at explicit paths (not just context paths). This means that the above example could be written even more simply as:
+To allow for more natural authoring, FSH STU2 will also allow Questionnaires to be inserted at explicit paths (not just indent blocks). This means that the above example could be written even more simply as:
 ```
 * item[+] insert Question(title, HIV Case Report, display, false)
-** item[+] insert Question(unique_arv_number, Patient ARV identification number, string, false)
-** item[+] insert Question(personal_info, Patient Personal information, group, false)
+  * item[+] insert Question(unique_arv_number, Patient ARV identification number, string, false)
+  * item[+] insert Question(personal_info, Patient Personal information, group, false)
 ```
 
-_NOTE: In order to keep things simple, the first rule in a RuleSet must start with `*`, otherwise the meaning of the first `**` can be unclear in some circumstances._
+_NOTE: In order to keep things simple, the first rule in a RuleSet must be left-justified. RuleSets cannot start with an indent block._
+
+
+
+# EDITS NEEDED AFTER THIS POINT
+
+
 
 # Context Paths and Caret Rules
 
