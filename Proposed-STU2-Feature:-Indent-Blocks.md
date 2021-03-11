@@ -11,11 +11,18 @@ Parent: Patient
 * name.period 1..1
 * name.period.start 1..1
 * name.period.end 1..1
+* active 1..1
 ```
 
-Note that all of the child paths of `name` repeat the `name.` prefix, and all of the child paths of `name.period` repeat the `name.period.` prefix. _Indent blocks_ allow rules to define paths using indentation to represent path structure. An indented rule's path is defined in the context of its _parent_ rule's path (where "parent rule" is defined as the most recently appearing rule with a lesser indent level).
+Note that in FSH STU1 all of the child paths of `name` must repeat the `name.` prefix, and all of the child paths of `name.period` must repeat the `name.period.` prefix. In FSH STU2, _indent blocks_ will allow rules to define paths using indentation to represent path structure. An indented rule's path is defined in the context of its _parent_ rule's path (where "parent rule" is defined as the most recently appearing rule with a lesser indent level).
 
-Like YAML, only spaces are allowed (no tabs) and the number of spaces used is up to the author (although 2 spaces are recommended). _(NOTE: This is up for discussion; should FSH require 2 spaces and or single-tabs?)_ Using this approach, the previous definition becomes:
+Finer details regarding syntax:
+* Rules must always _start_ on a new line.
+* Only indents _before_ the `*` count.
+* Content after the `*` can still be formatted across multiple lines if desired (e.g., for readability).
+* Each indent level is exactly two spaces. Tabs are not allowed. _(NOTE: Up for discussion)_
+
+Using this approach, the previous definition becomes:
 
 ```
 Profile: MyNamedPatient
@@ -26,11 +33,12 @@ Parent: Patient
   * period 1..1
     * start 1..1
     * end 1..1
+* active 1..1
 ```
 
-This gives FSH rules the appearance of a bulleted markdown list, and as previously implied, also aligns more closely with YAML. Indentation level is only counted on lines for which the first non-space character is a `*`. This allows authors to wrap long rules over multiple lines without affecting rule paths and structure.
+This gives FSH rules the appearance of a bulleted markdown list and also aligns more closely with YAML. Indentation level is only counted on lines for which the first non-space character is a `*`. This allows authors to wrap long rules over multiple lines without affecting rule paths and structure.
 
-Indent blocks can be used in Profiles, Extensions, Instances, and RuleSets (as long as they are used in Profiles, Extensions, and Instances). Approaches to using indent blocks in ValueSets and CodeSystems has not yet been defined, but we hope to introduce a similar capability for these FSH items in the near future.
+Indent blocks can be used in Profiles, Extensions, Instances, CodeSystems, and RuleSets. Approaches to using indent blocks in ValueSets has not yet been defined as there is no "obvious" approach to how this should work for FSH ValueSet rules.
 
 # Instance Example 
 
@@ -120,38 +128,6 @@ Indented Path     Actual Path
   * item[+]       * item[1].item[0]
 ```
 
-# Indent Blocks and RuleSets / Insert Rules
-
-When RuleSets are inserted within an indent block, all rules in the RuleSet are evaluated in the context of the parent rule's path. This means that RuleSets can now be applied to nested paths. For example, consider this RuleSet that could be used with a Questionnaire (inspired by the [OpenHIE Care Reporting IG's ExampleQuestionnaire](https://github.com/openhie/case-reporting/blob/master/input/fsh/ExampleQuestionnaire.fsh):
-
-```
-RuleSet: Question(linkId, text, type, repeats)
-* linkId = "{linkId}"
-* text = "{text}"
-* type = #{type}
-* repeats = {repeats}
-```
-
-This RuleSet is intended to be applied on an `item` path, as all of its rules are relative to an `item` in a Questionnaire. Since it is written in terms of `item`, we can apply it to any path as long as that path references an `item`.  For example:
-```
-* item[+]
-  * insert Question(title, HIV Case Report, display, false)
-  * item[+]
-    * insert Question(unique_arv_number, Patient ARV identification number, string, false)
-  * item[+]
-    * insert Question(personal_info, Patient Personal information, group, false)
-```
-In this example, the first question is applied to `item[0]`, the second to `item[0].item[0]`, and the third to `item[0].item[1]`.  It's important to note that the applicable parent rule path is the most recent one seen in _this definition_. Rules in the applied RuleSet are never consider "parent rules" for rules outside of the RuleSet. We believe this is the behavior most authors would expect.
-
-To allow for more natural authoring, FSH STU2 will also allow Questionnaires to be inserted at explicit paths (not just indent blocks). This means that the above example could be written even more simply as:
-```
-* item[+] insert Question(title, HIV Case Report, display, false)
-  * item[+] insert Question(unique_arv_number, Patient ARV identification number, string, false)
-  * item[+] insert Question(personal_info, Patient Personal information, group, false)
-```
-
-_NOTE: In order to keep things simple, the first rule in a RuleSet must be left-justified. RuleSets cannot start with an indent block._
-
 # Indent Blocks and Caret Rules
 
 Indent blocks always refer to the previous element path and never refer to caret (`^`) paths.  For example:
@@ -160,6 +136,10 @@ Indent blocks always refer to the previous element path and never refer to caret
   * given ^short = "The patient's first name"
 ```
 The second rule is in the context of the parent rule path `name`, _not_ `name ^short`. This provides a consistent approach across all rules and provides the behavior that is more commonly needed.
+
+# Indent Blocks and Insert Rules
+
+Since `insert` rules can only be applied at the top-level of a definition, `insert` rules cannot currently be used in an indented rule block. Note, however, there is a separate [path-based inserts proposal](https://github.com/HL7/fhir-shorthand/wiki/Proposed-STU2-Feature:-Path-based-RuleSet-Inserts) that would allow this in future versions.
 
 # Ambiguous or Nonsensical Indents
 
@@ -176,32 +156,3 @@ and
 ```
 
 Since the intent is ambiguous, these uses are considered invalid and will result in errors.
-
-# Open Questions
-
-## Should we allow variable number of spaces and/or tabs?
-
-YAML does not prescribe the number of spaces authors must use, but it disallows use of the tab character. Should FSH enforce consistency by requiring two-space rules, or should it be more flexible?
-
-## How are pathless caret rules, pathless obeys rules, and dot-path rules interpreted when RuleSets are applied to a path?
-
-In FSH STU1:
-* caret rules with no path apply to properties at the top-level of the `StructureDefinition` (e.g., `* ^status = #draft`)
-* pathless obeys rules apply to the _root element_ (e.g., `* obeys foo-1`)
-* dot path (`.`) rules refer to the _root element_ (e.g., `* . ^short = "My Extension")`
-
-These types of rules can also appear in RuleSet definitions. If we allow RuleSets to be inserted in the context of specific paths, then we must determine how these rules should be interpreted in the context of that insertion.  For example:
-```
-RuleSet: MyRuleSet
-* obeys foo-1
-* ^mapping.identity = "my-mapping"
-* . ^short = "Short Description"
-
-Profile: MyProfile
-Parent: Observation
-* code insert MyRuleSet
-```
-
-* Does the `foo-1` constraint apply to the StructureDefinition's root element or `code` element?
-* Is `"my-mapping"` assigned to `StructureDefinition.mapping.identity` or the `code` element's `ElementDefinition.mapping.identity`?
-* Is `"Short Description"` assigned to the `short` on the root element or the `code` element?
